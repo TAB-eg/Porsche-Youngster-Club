@@ -1380,7 +1380,7 @@ svg[hidden] { display: none !important; }
           <div class="note-body">
             <p><b>Spielregeln, Vorschlag zur Klärung</b></p>
             <ul class="rules">
-              <li>Einzelchats sind für alle Mitglieder möglich. Alle sind beim PCD namentlich erfasst, jeder Chat lässt sich melden. Schutzregeln für Minderjährige sind für den Echtbetrieb noch zu klären.</li>
+              <li>Keine Direktnachrichten zwischen Mitgliedern unter und über 18 Jahren. Kennenlernen läuft über Events, moderierte Gruppen, Paten und die Koordination. Jeder Chat lässt sich melden.</li>
               <li>Jede Gruppe hat mindestens zwei benannte Moderatoren, die mitlesen. Beiträge neuer Mitglieder werden vor der Veröffentlichung geprüft.</li>
               <li>Jeder Beitrag lässt sich melden. Keine Fotos von Personen unter 18 ohne Einwilligung.</li>
               <li>Keine Weitergabe von Adressen, Telefonnummern oder Social-Media-Konten.</li>
@@ -1539,7 +1539,7 @@ svg[hidden] { display: none !important; }
         <p class="sub">Was geklärt sein muss, bevor aus dem Entwurf ein Betrieb wird.</p>
         <ul class="decide">
           <li><b>Name und Marke</b><span>Darf „Porsche“ im Namen und Auftritt stehen, mit welchem Logo und mit welcher Schrift? Klärung mit der Porsche AG.</span></li>
-          <li><b>Minderjährige</b><span>Einwilligung, Aufsicht und Versicherung bei Ausfahrten und Werksbesuchen. Dazu: Dürfen Namen und Profilbilder Minderjähriger für andere Mitglieder sichtbar sein, und dürfen sich Mitglieder unter und über 18 Direktnachrichten schreiben? In der Demo sind sie erlaubt, weil alle Mitglieder beim PCD namentlich erfasst sind. Für den Echtbetrieb rechtlich prüfen lassen.</span></li>
+          <li><b>Minderjährige</b><span>Einwilligung, Aufsicht und Versicherung bei Ausfahrten und Werksbesuchen. Dazu: Dürfen Namen und Profilbilder Minderjähriger für andere Mitglieder sichtbar sein, und dürfen sich Mitglieder unter und über 18 Direktnachrichten schreiben? In der Demo sind sie zwischen unter und über 18 Jahren gesperrt. Für den Echtbetrieb rechtlich prüfen lassen.</span></li>
           <li><b>Datenschutz</b><span>Wer ist verantwortlich, wo liegen die Daten, wie läuft die Eltern-Bestätigung?</span></li>
           <li><b>ROADS by Porsche</b><span>Darf der Club die App offiziell empfehlen und verlinken, und ab welchem Alter dürfen Mitglieder sie nutzen? Die Datenschutzerklärung nennt kein Mindestalter. Klärung mit dem Community Management von Porsche Deutschland.</span></li>
           <li><b>Beitrag</b><span>Höhe, und was davon bei Region und PCD bleibt. Hier steht 24 € als Annahme.</span></li>
@@ -1635,7 +1635,7 @@ svg[hidden] { display: none !important; }
       <button type="button" class="icon-btn" data-close aria-label="Bildnachweis schließen"><span data-icon="close" data-size="22"></span></button>
     </div>
     <ul class="credits" id="credits-list"></ul>
-    <p class="small">Alle Bilder stammen von Wikimedia Commons oder Unsplash und dienen nur als Beispiel. Bearbeitet: Ausschnitt, Kennzeichen unkenntlich gemacht, Wasserzeichen ergänzt. Bearbeitete Fassungen von Bildern unter CC BY-SA 4.0 stehen unter derselben Lizenz. Die Fotos zeigen nicht die genannten Beispielpersonen.</p>
+    <p class="small">Alle Bilder stammen von Wikimedia Commons oder Unsplash und dienen nur als Beispiel. Bearbeitet: Ausschnitt, Kennzeichen und Personen unkenntlich gemacht, Wasserzeichen ergänzt. Bearbeitete Fassungen von Bildern unter CC BY-SA 4.0 stehen unter derselben Lizenz. Die Fotos zeigen nicht die genannten Beispielpersonen.</p>
   </div>
 </div>
 
@@ -2337,7 +2337,7 @@ svg[hidden] { display: none !important; }
     u12: { n: 'Zoe P.', a: 22, r: 'Bayern', c: 'München', bio: 'Ich fahre Sim-Rennen und will bei der E-Competition mitmachen. Wer Lust hat zu üben, schreibt mir einfach.', i: ['Sim-Racing', 'Renntage'] }
   };
   var EV_PEOPLE = { e1: ['u1', 'u2', 'u3', 'u4', 'u10'], e3: ['u3', 'u10', 'u6'], e2: ['u5', 'u6', 'u9', 'u3'], e4: ['u11', 'u7', 'u12'], e5: ['u5', 'u9', 'u6'], e6: ['u2', 'u1', 'u10', 'u3', 'u8'], e7: ['u7', 'u8', 'u12', 'u11', 'u9'], e10: ['u1', 'u2', 'u4'], e11: ['u11', 'u7'], e12: ['u6', 'u12', 'u3'], e13: ['u8', 'u7', 'u11'], e15: ['u1', 'u4', 'u2'], e16: ['u8', 'u7'], e17: ['u10', 'u3', 'u5'], e18: ['u5', 'u9'], e19: ['u6', 'u12'], e20: ['u8'], e21: ['u9', 'u7'], e22: ['u3', 'u10'], e23: ['u7', 'u8', 'u11'], e24: ['u10', 'u3'], e25: ['u8'], e26: ['u3', 'u10'], e27: ['u8', 'u7'], e28: ['u11', 'u7', 'u12'], e29: ['u5'], e30: ['u9'], e31: ['u5', 'u9'] };
-  var DM_MINOR_RULE = false;
+  var DM_MINOR_RULE = true;
   var REPLIES = ['Hi! Schön, dass du schreibst. Ich bin bei dem Event dabei, bis dann!', 'Hallo! Klar, gern. Schreib mir einfach, wenn du Fragen hast.', 'Hey, freut mich! Wir sehen uns bestimmt beim nächsten Treffen.'];
   function avatar(p, sz) {
     var pp = PEOPLE[p.id];
