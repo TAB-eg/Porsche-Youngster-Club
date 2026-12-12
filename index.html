@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Porsche Youngster Club</title>
+<title>Youngster Club – Konzeptentwurf</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -465,18 +465,25 @@ textarea.input { height: auto; min-height: 112px; padding: 14px 16px; line-heigh
 .mc-back li { padding-left: 3.6cqw; position: relative; }
 .mc-back li::before { content: ''; position: absolute; left: 0; top: 1.3cqw; width: 1.4cqw; height: 1.4cqw; border-radius: 50%; background: var(--acc2); }
 .mc-back p { font-size: 2.5cqw; color: var(--tx2); }
+.mc-zones { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; color: var(--lines); opacity: .6; }
+.mc-wm { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; color: var(--tx); opacity: .13; }
 .mcard.wallet { max-width: 340px; margin-inline: auto; }
 .wallet-stage { display: grid; gap: 14px; justify-items: center; padding: 22px 16px; border-radius: var(--r-3xl); background: linear-gradient(180deg, #d9dce3, #bfc4cf); }
 .wallet-stage .mcard { transform: none; }
 .wallet-fields { display: grid; gap: 8px; width: 100%; max-width: 340px; padding: 14px 16px; border-radius: var(--r-2xl); background: rgba(255,255,255,.7); font-size: var(--t-xs); color: #222; }
 
-.mcard, .mcard.th-graphit { --bg: radial-gradient(120% 110% at 85% -10%, #3a3c42 0%, #1a1b1e 46%, #0b0b0d 100%); --bd: rgba(255,255,255,.10); --tx: #f4f4f6; --tx2: rgba(244,244,246,.58); --acc: #e8eaef; --acc2: #aab0bb; --emb: radial-gradient(circle at 30% 25%, rgba(255,255,255,.14), rgba(255,255,255,.02)); --bar: linear-gradient(90deg, #7d838f, #f3f4f6 45%, #aab0bb 75%, #7d838f); --lines: #fff; --gold1: #fbfbfd; --gold2: #c9ced8; --gold3: #868c98; --numfx: drop-shadow(0 .4cqw .5cqw rgba(0,0,0,.5)); }
+.mcard, .mcard.th-graphit { --bg: radial-gradient(120% 110% at 85% -10%, #26272b 0%, #121214 46%, #050506 100%); --bd: rgba(255,255,255,.10); --tx: #ffffff; --tx2: rgba(255,255,255,.6); --acc: #e5262f; --acc2: #d5001c; --emb: radial-gradient(circle at 30% 25%, rgba(255,255,255,.12), rgba(255,255,255,.02)); --bar: linear-gradient(90deg, #8f0d19, #e5262f 50%, #8f0d19); --lines: #fff; --gold1: #ffffff; --gold2: #e9eaed; --gold3: #a9adb6; --numfx: drop-shadow(0 .4cqw .5cqw rgba(0,0,0,.6)); }
+.mcard.th-graphit .mc-num small { color: var(--acc); opacity: 1; }
+.mcard.th-graphit .mc-tier b, .mcard.th-graphit .mc-emblem, .mcard.th-graphit .mc-back h4 { color: #fff; }
+.mcard.th-graphit .mc-facts small, .mcard.th-graphit .mc-brandsub, .mcard.th-graphit .mc-tier span { color: rgba(255,255,255,.85); }
+.mcard.th-graphit .mc-name::after { content: ''; display: block; width: 14cqw; height: .7cqw; margin-top: 2.2cqw; background: var(--acc); border-radius: 1cqw; }
 .mcard.th-rwb { --bg: linear-gradient(160deg, #ffffff 0%, #f1f2f5 70%, #e6e8ee 100%); --bd: rgba(15,35,90,.14); --tx: #0f1f45; --tx2: rgba(15,31,69,.6); --acc: #c8202f; --acc2: #1c3f93; --emb: #fff; --bar: linear-gradient(180deg, #1c3f93 0 52%, #fff 52% 60%, #d3202f 60% 88%, #fff 88% 92%, #1c3f93 92% 100%); --barh: 5.4cqw; --lines: #1c3f93; --gold1: #2a56b8; --gold2: #1c3f93; --gold3: #0f2a6b; --numfx: none; box-shadow: 0 18px 50px rgba(15,35,90,.22), 0 4px 12px rgba(15,35,90,.12); }
 .mcard.th-rwb .mc { padding-top: 10.8cqw; }
 .mcard.th-rwb .mc-qr { box-shadow: 0 0 0 .35cqw rgba(15,35,90,.18); }
 .mcard.th-pink { --bg: linear-gradient(155deg, #f9c9d4 0%, #f2a9bb 55%, #e98ea6 100%); --bd: rgba(120,30,55,.2); --tx: #4a1226; --tx2: rgba(74,18,38,.65); --acc: #7d1a3a; --acc2: #7d1a3a; --emb: rgba(255,255,255,.35); --bar: linear-gradient(90deg, #7d1a3a, #b8325a, #7d1a3a); --lines: #7d1a3a; --gold1: #8c1f43; --gold2: #6e1633; --gold3: #4a1226; --numfx: none; box-shadow: 0 18px 50px rgba(120,30,55,.28), 0 4px 12px rgba(120,30,55,.14); }
 .mcard.th-pink .mc-qr { box-shadow: 0 0 0 .35cqw rgba(120,30,55,.25); }
 .mcard.th-rwb::before { background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,.55) 48%, transparent 58%); }
+.theme-desc { font-size: var(--t-sm); color: var(--c-high); margin: 0; }
 .themes { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .mstack { display: grid; gap: var(--s-lg); }
 .mstack h2 { font: 600 var(--t-lg)/1.2 var(--f-display); margin-bottom: 12px; }
@@ -781,13 +788,25 @@ svg[hidden] { display: none !important; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+.strip a { color: var(--primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.jpath { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.jpath a { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-radius: var(--r-3xl); background: var(--surface); text-decoration: none; color: inherit; }
+.jpath a:hover { background: var(--c-lower); }
+.jpath .jp-n { font: 400 var(--t-2xl)/1 var(--f-display); color: var(--c-low); min-width: 28px; }
+.jpath .jp-t { flex: 1; display: grid; gap: 2px; }
+.jpath .jp-t b { font: 600 var(--t-lg)/1.2 var(--f-display); }
+.jpath .jp-t small { color: var(--c-medium); font-size: var(--t-xs); }
+.jgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-sm); }
+.jgrid .way-card ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; color: var(--c-high); }
+.jury-end { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+@media (max-width: 759px) { .jgrid { grid-template-columns: minmax(0, 1fr); } }
 </style>
 
 <header class="top" id="top">
   <div class="strip">
     <div class="wrap">
       <span><b>Konzeptentwurf</b></span>
-      
+      <a href="#jury">Für die Jury: in 3 Minuten durch die Seite</a>
     </div>
   </div>
   <div class="bar">
@@ -795,7 +814,7 @@ svg[hidden] { display: none !important; }
       <div class="bar-left">
         <button type="button" class="menu-btn" id="menu-open" aria-haspopup="dialog" aria-controls="flyout"><span data-icon="menu" data-size="24"></span><span class="menu-label">Menü</span></button>
       </div>
-      <a class="brand" href="#start" aria-label="Youngster Club, zur Startseite"><b>Youngster Club</b><span>im Porsche Club Deutschland</span></a>
+      <a class="brand" href="#start" aria-label="Youngster Club, zur Startseite"><b>Youngster Club</b><span>Konzept für den Porsche Club Deutschland</span></a>
       <div class="bar-right">
         <a class="ops-btn" href="#betrieb" aria-label="Vorstandssicht"><span data-icon="grid" data-size="20"></span><span class="ops-label">Vorstandssicht</span></a>
         <a class="icon-btn" href="#mitglied" aria-label="Mein Bereich"><span data-icon="user" data-size="22"></span></a>
@@ -812,7 +831,7 @@ svg[hidden] { display: none !important; }
       <div class="wrap hero-in">
         <div class="hero-content">
           <h1 class="display">Porsche erleben.</h1>
-          <p class="lead">Der Youngster Club im Porsche Club Deutschland. Für alle, die Porsche lieben und noch keinen eigenen fahren.</p>
+          <p class="lead">Ein Konzept für einen Nachwuchsclub im Porsche Club Deutschland. Für alle, die Porsche lieben und noch keinen eigenen fahren.</p>
           <div class="row">
             <a class="btn btn-glass" href="#beitreten">Jetzt beitreten</a>
             <a class="link-pure" href="#events">Events ansehen <span data-icon="arrow" data-size="20"></span></a>
@@ -1007,6 +1026,96 @@ svg[hidden] { display: none !important; }
   </section>
 
   <!-- EVENTS -->
+  <section class="view" id="v-jury" aria-label="Für die Jury" hidden>
+    <div class="wrap">
+      <header class="page-head">
+        <p class="eyebrow">Für die Jury</p>
+        <h1>Der Youngster Club in drei Minuten</h1>
+        <p class="lead">Der Youngster Club bringt junge Menschen von 12 bis 35 Jahren in die Porsche Clubs, auch ohne eigenen Porsche. Diese Seite ist ein klickbarer Entwurf. So lesen Sie ihn am besten.</p>
+      </header>
+
+      <div class="block">
+        <dl class="specs">
+          <div><dt>Zielgruppe</dt><dd>12–35<small>Jahre</small></dd></div>
+          <div><dt>Eigene Autos nötig</dt><dd>0</dd></div>
+          <div><dt>Durchschnittsalter in 16 untersuchten Clubs</dt><dd>58,8<small>Jahre</small></dd></div>
+        </dl>
+      </div>
+
+      <div class="block">
+        <h2>Worum es geht</h2>
+        <ol class="steps">
+          <li><h3>Das Problem</h3><p>Porsche Clubs altern. Wer jung ist und Porsche mag, hat oft kein eigenes Auto und findet schwer einen Einstieg.</p></li>
+          <li><h3>Die Idee</h3><p>Mitglied wird man mit der Anmeldung, nicht mit der Zulassung. Ortsclubs bieten Ausfahrten, Werkstatttage und Beifahrerplätze an. Junge Leute melden sich über eine gemeinsame Plattform an.</p></li>
+          <li><h3>Der Schutz</h3><p>Unter 18 stimmen die Eltern zu. Eine Koordination prüft jedes Angebot vor der Freigabe. Die Altersgrenzen für Ausfahrten sind fest.</p></li>
+          <li><h3>Die Rolle der Ortsclubs</h3><p>Der Youngster Club steht im Rang unter den Ortsclubs. Vorstand, Satzung und Mitglieder bleiben, wie sie sind. Die Ortsclubs legen Termin, Plätze und Mindestalter selbst fest.</p></li>
+        </ol>
+      </div>
+
+      <div class="block">
+        <h2>So gehen Sie durch die Seite</h2>
+        <p class="sub">Etwa fünf Minuten. Alle Inhalte sind Beispiele, es wird nichts gespeichert oder verschickt.</p>
+        <ol class="jpath">
+          <li><a href="#start"><span class="jp-n">1</span><span class="jp-t"><b>Start</b><small>Idee, Zielgruppe und „Was heißt das für mich?“</small></span><span data-icon="arrow" data-size="22"></span></a></li>
+          <li><a href="#events"><span class="jp-n">2</span><span class="jp-t"><b>Events</b><small>Kalender mit Filtern, zum Beispiel Sim-Racing. Probieren Sie eine Anmeldung.</small></span><span data-icon="arrow" data-size="22"></span></a></li>
+          <li><a href="#ortsclub"><span class="jp-n">3</span><span class="jp-t"><b>Ortsclub-Sicht</b><small>So bietet ein Ortsclub in etwa zwei Minuten eine Ausfahrt an.</small></span><span data-icon="arrow" data-size="22"></span></a></li>
+          <li><a href="#pate"><span class="jp-n">4</span><span class="jp-t"><b>Pate-Programm</b><small>Clubmitglieder nehmen junge Leute im eigenen Auto mit.</small></span><span data-icon="arrow" data-size="22"></span></a></li>
+          <li><a href="#online"><span class="jp-n">5</span><span class="jp-t"><b>Online</b><small>Moderierte Gruppen, Online-Events und E-Sport, mit Schutzregeln.</small></span><span data-icon="arrow" data-size="22"></span></a></li>
+          <li><a href="#mitglied"><span class="jp-n">6</span><span class="jp-t"><b>Mein Bereich</b><small>Die Sicht eines Mitglieds, mit digitalem Mitgliedsausweis.</small></span><span data-icon="arrow" data-size="22"></span></a></li>
+          <li><a href="#betrieb"><span class="jp-n">7</span><span class="jp-t"><b>Vorstandssicht</b><small>Freigaben, Moderation und die offenen Entscheidungen für den Vorstand.</small></span><span data-icon="arrow" data-size="22"></span></a></li>
+        </ol>
+      </div>
+
+      <div class="block">
+        <h2>Was ist Demo, was ist geplant?</h2>
+        <p class="sub">Wir sagen es klar: Das hier ist ein Konzept zum Anfassen, noch kein laufender Betrieb.</p>
+        <div class="jgrid">
+          <div class="way-card">
+            <h3 class="h-lg">Das zeigt die Demo</h3>
+            <ul>
+              <li>Beitritt mit Zustimmung der Eltern</li>
+              <li>Ausfahrten anbieten, prüfen und freigeben</li>
+              <li>Anmeldung zu Events und Ausfahrten</li>
+              <li>Online-Gruppen und E-Sport als Konzept</li>
+            </ul>
+          </div>
+          <div class="way-card">
+            <h3 class="h-lg">Das gibt es noch nicht</h3>
+            <ul>
+              <li>Eine echte Plattform mit Konten und Datenbank</li>
+              <li>Echte Termine, Mitglieder und E-Mails</li>
+              <li>Abgestimmte Marke, Name und Wappen</li>
+            </ul>
+          </div>
+          <div class="way-card">
+            <h3 class="h-lg">Das klärt der PCD</h3>
+            <ul>
+              <li>Schutz Minderjähriger und Datenschutz</li>
+              <li>Beitrag und Koordination</li>
+              <li>Wie der Erfolg gemessen wird</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h2>Wie es weitergeht</h2>
+        <ol class="steps">
+          <li><h3>Vorlage beim PCD</h3><p>Das Konzept wird dem Vorstand des Porsche Club Deutschland vorgelegt, die offenen Punkte werden dort entschieden.</p></li>
+          <li><h3>Pilot mit einem Ortsclub</h3><p>Ein Ortsclub bietet die ersten Ausfahrten und Plätze an. Club und Termin werden mit dem PCD vereinbart.</p></li>
+          <li><h3>Auswerten</h3><p>Gemessen wird an Eintritten und wiederkehrenden Teilnehmern, nicht an Followern.</p></li>
+          <li><h3>Begleitende Kampagne</h3><p>Eine Social-Media-Kampagne auf Instagram und TikTok macht den Club bei jungen Leuten bekannt. Sie ist in Vorbereitung.</p></li>
+        </ol>
+      </div>
+
+      <div class="block jury-end">
+        <a class="btn btn-primary" href="#start">Zur Startseite</a>
+        <a class="link-pure" href="#fragen">Frage stellen <span data-icon="arrow" data-size="20"></span></a>
+        <span class="small">Konzeptentwurf. Namen, Termine und Zahlen auf den Demo-Seiten sind Beispiele.</span>
+      </div>
+    </div>
+  </section>
+
   <section class="view" id="v-events" aria-label="Events" hidden>
     <div class="wrap">
       <header class="page-head">
@@ -1485,7 +1594,7 @@ svg[hidden] { display: none !important; }
       </div>
     </div>
     <div class="foot-bottom">
-      <p>© 2026 Konzeptentwurf. Kein offizielles Angebot des Porsche Club Deutschland oder der Porsche AG. Gestaltung angelehnt an porsche.com und das Porsche Design System (Quellcode unter Apache-2.0). Schrift Barlow (SIL Open Font License) statt Porsche Next. Es werden keine Porsche-Logos, -Wappen oder -Schriften verwendet.</p>
+      <p>© 2026 Konzeptentwurf. Kein offizielles Angebot des Porsche Club Deutschland oder der Porsche AG und von beiden nicht geprüft oder freigegeben. Porsche, das Porsche Wappen, 911, Carrera, Boxster, Cayman, Panamera und Taycan sind Marken der Dr. Ing. h.c. F. Porsche AG; sie werden hier nur genannt, um Fahrzeuge, Clubs und Angebote zu beschreiben. Abstands- und Größenwerte teils aus dem Porsche Design System (Quellcode unter Apache-2.0). Schrift Barlow (SIL Open Font License).</p>
       <button type="button" class="btn btn-secondary btn-compact" data-reset>Demo zurücksetzen</button>
     </div>
   </div>
@@ -1499,6 +1608,7 @@ svg[hidden] { display: none !important; }
       <button type="button" class="icon-btn" data-close aria-label="Menü schließen"><span data-icon="close" data-size="22"></span></button>
     </div>
     <nav class="fly-nav" aria-label="Ansichten">
+      <a href="#jury"><span>Für die Jury<small>Kurzer Weg durch das Konzept</small></span><span data-icon="arrow" data-size="22"></span></a>
       <a href="#start"><span>Start</span><span data-icon="arrow" data-size="22"></span></a>
       <a href="#events"><span>Events</span><span data-icon="arrow" data-size="22"></span></a>
       <a href="#pate"><span>Pate-Programm</span><span data-icon="arrow" data-size="22"></span></a>
@@ -1603,7 +1713,8 @@ svg[hidden] { display: none !important; }
   function svg(n, s) { s = s || 20; return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + P[n] + '</svg>'; }
   function fillIcons(root) { $$('[data-icon]', root).forEach(function (el) { if (!el.firstChild) el.innerHTML = svg(el.getAttribute('data-icon'), Number(el.getAttribute('data-size')) || 20); }); }
 
-  var DIM = { hero: [1440, 810], renntage: [1440, 810], werk: [1085, 810], sim: [640, 480], museum: [1080, 810], foto: [1100, 733], werkstatt: [1100, 733], ausfahrt: [1100, 688], pate996: [1100, 734], pate987: [1079, 810], pate944: [1100, 643], pateTaycan: [1100, 613], zentrum: [1000, 660], werkstatt2: [800, 560], cup2: [1000, 690], cup3: [1100, 710], taycan2: [720, 500], classic: [760, 600], foto2: [680, 500], klassik: [1100, 688], showroom: [1100, 688], simrig: [900, 664], kundenzentrum: [1100, 619], zwerkstatt: [1100, 822], hockring: [1100, 733], taycan3: [1000, 666], restaur: [1100, 607], panamera: [1100, 553], motor944: [1000, 625] };
+  var FILE = { cup2: 'hero', cup3: 'renntage', foto2: 'foto', taycan2: 'pateTaycan', classic: 'foto', zentrum: 'museum', werkstatt2: 'werkstatt', klassik: 'foto', showroom: 'museum', panamera: 'pate996', simrig: 'sim', kundenzentrum: 'werk', zwerkstatt: 'werkstatt', hockring: 'renntage', taycan3: 'pateTaycan', restaur: 'foto', motor944: 'pate944' };
+  var DIM = { hero: [1440, 810], renntage: [1440, 810], werk: [1085, 810], sim: [640, 480], museum: [1080, 810], foto: [1100, 733], werkstatt: [1100, 733], ausfahrt: [1100, 688], pate996: [1100, 734], pate987: [1079, 810], pate944: [1100, 643], pateTaycan: [1100, 613], zentrum: [1080, 810], werkstatt2: [1100, 733], cup2: [1440, 810], cup3: [1440, 810], taycan2: [1100, 613], classic: [1100, 733], foto2: [1100, 733], klassik: [1100, 733], showroom: [1080, 810], simrig: [640, 480], kundenzentrum: [1085, 810], zwerkstatt: [1100, 733], hockring: [1440, 810], taycan3: [1100, 613], restaur: [1100, 733], panamera: [1100, 734], motor944: [1100, 643] };
   var ALT = {
     hero: 'Beispielbild: Porsche 911 GT3 Cup im Rennen am Hockenheimring',
     renntage: 'Beispielbild: Porsche 911 GT3 Cup in der Kurve',
@@ -1617,25 +1728,25 @@ svg[hidden] { display: none !important; }
     pate987: 'Beispielbild: silberner Cayman S (987)',
     pate944: 'Beispielbild: grauer 944 Turbo',
     pateTaycan: 'Beispielbild: silberner Taycan 4S',
-    zentrum: 'Beispielbild: Porsche-Sportwagen in einer Ausstellungshalle',
-    werkstatt2: 'Beispielbild: Blick in den Motorraum eines klassischen Porsche',
-    cup2: 'Beispielbild: Porsche 911 GT3 Cup auf der Rennstrecke',
-    cup3: 'Beispielbild: Porsche 911 GT3 Cup in der Kurve, Frontansicht',
-    taycan2: 'Beispielbild: Frontpartie eines Porsche Taycan',
-    classic: 'Beispielbild: Frontpartie eines klassischen Porsche 912',
-    foto2: 'Beispielbild: klassische Porsche auf einem Treffen',
-    klassik: 'Beispielbild: Reihe klassischer 911 auf einem Hof vor einem Backsteingebäude',
-    showroom: 'Beispielbild: Boxster und Cayman im Ausstellungsraum eines Porsche Zentrums',
-    simrig: 'Beispielbild: Sim-Racing-Cockpit mit Sitz und Lenkrad',
-    kundenzentrum: 'Beispielbild: Kundenzentrum am Porsche Werk Leipzig',
-    zwerkstatt: 'Beispielbild: Werkstatthalle mit Porsche auf Hebebühnen',
-    hockring: 'Beispielbild: Hockenheimring mit Tribünen und Strecke',
-    taycan3: 'Beispielbild: roter Porsche Taycan im Ausstellungsraum',
-    restaur: 'Beispielbild: Porsche 356 mit Patina als Restaurierungsprojekt',
-    panamera: 'Beispielbild: schwarzer Porsche Panamera vor einem Porsche Zentrum',
-    motor944: 'Beispielbild: Motorraum eines Porsche 944'
+    zentrum: 'Beispielbild: Ausstellungshalle im Porsche-Museum',
+    werkstatt2: 'Beispielbild: Motorraum eines klassischen Porsche 912',
+    cup2: 'Beispielbild: Porsche 911 GT3 Cup im Rennen am Hockenheimring',
+    cup3: 'Beispielbild: Porsche 911 GT3 Cup in der Kurve',
+    taycan2: 'Beispielbild: silberner Taycan 4S',
+    classic: 'Beispielbild: hellblauer Porsche 912 auf einem Treffen',
+    foto2: 'Beispielbild: hellblauer Porsche 912 auf einem Treffen',
+    klassik: 'Beispielbild: hellblauer Porsche 912 auf einem Treffen',
+    showroom: 'Beispielbild: Ausstellungshalle im Porsche-Museum',
+    simrig: 'Beispielbild: Fahrsimulator mit drei Bildschirmen',
+    kundenzentrum: 'Beispielbild: Kundenzentrum im Porsche-Werk Leipzig',
+    zwerkstatt: 'Beispielbild: Motorraum eines klassischen Porsche 912',
+    hockring: 'Beispielbild: Porsche 911 GT3 Cup in der Kurve',
+    taycan3: 'Beispielbild: silberner Taycan 4S',
+    restaur: 'Beispielbild: hellblauer Porsche 912 auf einem Treffen',
+    panamera: 'Beispielbild: blaues 911 Carrera Cabriolet (996)',
+    motor944: 'Beispielbild: grauer 944 Turbo'
   };
-  function img(k) { var d = DIM[k]; return '<img src="' + k + '.webp" width="' + d[0] + '" height="' + d[1] + '" alt="' + esc(ALT[k]) + '" loading="lazy" decoding="async">'; }
+  function img(k) { var d = DIM[k]; return '<img src="' + (FILE[k] || k) + '.webp" width="' + d[0] + '" height="' + d[1] + '" alt="' + esc(ALT[k]) + '" loading="lazy" decoding="async">'; }
 
   /* Die 97 Regionalclubs (Ortsclubs) laut porsche-club-deutschland.de */
   var CLUBS = [
@@ -1757,16 +1868,16 @@ svg[hidden] { display: none !important; }
     { k: 'taycan2', use: 'Technik-Abend Elektro, Ausschnitt', title: 'Porsche Taycan 4S', author: 'Alexander Migl', lic: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Porsche_Taycan_4S_IMG_3526.jpg' },
     { k: 'classic', use: 'Classic Zentrum, Ausschnitt', title: 'Porsche 912', author: '先従隗始', lic: 'CC0 1.0', url: 'https://commons.wikimedia.org/wiki/File:Porsche_912_(24041410521).jpg' },
     { k: 'foto2', use: 'Klassiker-Treffen, Ausschnitt', title: 'Porsche 912', author: '先従隗始', lic: 'CC0 1.0', url: 'https://commons.wikimedia.org/wiki/File:Porsche_912_(24041410521).jpg' },
-    { k: 'klassik', use: 'Klassiker-Treffen', title: 'IPOCG_Sommerfest_2015.jpg', author: 'unbekannt (Nachweis folgt)', lic: 'Lizenz noch zu prüfen', url: '' },
-    { k: 'showroom', use: 'Besuch im Porsche Zentrum', title: 'Porsche_718_Boxster_Cayman.JPG', author: 'unbekannt (Nachweis folgt)', lic: 'Lizenz noch zu prüfen', url: '' },
-    { k: 'simrig', use: 'Sim-Racing', title: 'Sparco_racing_cockpit_Pro_FIGHTER_Model.jpg', author: 'unbekannt (Nachweis folgt)', lic: 'Lizenz noch zu prüfen', url: '' },
-    { k: 'kundenzentrum', use: 'Werksführung Leipzig', title: 'Porsche_Leipzig_Kundenzentrum.jpg', author: 'unbekannt (Nachweis folgt)', lic: 'Lizenz noch zu prüfen', url: '' },
-    { k: 'zwerkstatt', use: 'Werkstatt im Porsche Zentrum', title: 'Porsche_Zentrum_Werkstatt.JPG', author: 'unbekannt (Nachweis folgt)', lic: 'Lizenz noch zu prüfen', url: '' },
-    { k: 'hockring', use: 'Hockenheimring', title: 'Hockenheimring_stadium_section_2019_DTM_Hockenheim_May.jpg', author: 'unbekannt (Nachweis folgt)', lic: 'Lizenz noch zu prüfen', url: '' },
-    { k: 'taycan3', use: 'Technik-Abend Taycan', title: 'Porsche_Taycan_at_IAA_2019_IMG_0249.jpg', author: 'unbekannt (Nachweis folgt)', lic: 'Lizenz noch zu prüfen', url: '' },
-    { k: 'restaur', use: 'Restaurierung', title: '1959_Porsche_356A_Restoration_Project_HCC21.jpg', author: 'unbekannt (Nachweis folgt)', lic: 'Lizenz noch zu prüfen', url: '' },
-    { k: 'panamera', use: 'Besuch im Porsche Zentrum', title: 'Porsche_972_IMG_9529.jpg', author: 'unbekannt (Nachweis folgt)', lic: 'Lizenz noch zu prüfen', url: '' },
-    { k: 'motor944', use: 'Schrauber-Abend 944', title: '1986_Porsche_944_engine.jpg', author: 'unbekannt (Nachweis folgt)', lic: 'Lizenz noch zu prüfen', url: '' }
+    { k: 'klassik', use: 'Klassiker-Treffen', title: 'Porsche 912', author: '先従隗始', lic: 'CC0 1.0', url: 'https://commons.wikimedia.org/wiki/File:Porsche_912_(24041410521).jpg' },
+    { k: 'showroom', use: 'Besuch im Porsche Zentrum', title: 'Interior of the Porsche-Museum (2009)', author: 'Avi1111 dr. avishai teicher', lic: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Interior_of_the_Porsche-Museum_(2009)_(3).JPG' },
+    { k: 'simrig', use: 'Sim-Racing', title: 'Car racing simulator, SBR Racing, Construma 2015', author: 'Derzsi Elekes Andor', lic: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Car_racing_simulator_-_SBR_Racing,_Construma,_2015.04.17.JPG' },
+    { k: 'kundenzentrum', use: 'Werksführung Leipzig', title: 'Porsche-Werk Leipzig', author: 'Jörg Blobelt', lic: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:20090908460DR_Leipzig_Porsche-Werk.jpg' },
+    { k: 'zwerkstatt', use: 'Werkstatt im Porsche Zentrum', title: 'Porsche 912, Motorraum', author: '先従隗始', lic: 'CC0 1.0', url: 'https://commons.wikimedia.org/wiki/File:Porsche_912_(24041410530).jpg' },
+    { k: 'hockring', use: 'Hockenheimring', title: 'Porsche Carrera Cup Deutschland, Hockenheimring 2023', author: 'Steffen Prößdorf', lic: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:2023-10-21_Motorsport,_Porsche_Carrera_Cup_Deutschland,_Hockenheimring_2023_1DX_3836.jpg' },
+    { k: 'taycan3', use: 'Technik-Abend Taycan', title: 'Porsche Taycan 4S', author: 'Alexander Migl', lic: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Porsche_Taycan_4S_IMG_3526.jpg' },
+    { k: 'restaur', use: 'Restaurierung', title: 'Porsche 912', author: '先従隗始', lic: 'CC0 1.0', url: 'https://commons.wikimedia.org/wiki/File:Porsche_912_(24041410521).jpg' },
+    { k: 'panamera', use: 'Besuch im Porsche Zentrum', title: 'Porsche 996 Carrera Cabriolet', author: 'Alexander-93', lic: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Porsche_996_Carrera_(1997)_convertibles_1X7A2528.jpg' },
+    { k: 'motor944', use: 'Schrauber-Abend 944', title: 'Porsche 944 Turbo', author: 'Bull-Doser', lic: 'gemeinfrei', url: 'https://commons.wikimedia.org/wiki/File:%2786-%2791_Porsche_944_Coupe_Turbo.JPG' }
   ];
   var TPL = {
     event: { lab: 'Nächstes Event', head: 'Sim-Racing-Abend', detail: fmtDots(EVENTS[0].date) + ' · ' + EVENTS[0].time + ' · ' + EVENTS[0].place, img: 'sim' },
@@ -1799,7 +1910,7 @@ svg[hidden] { display: none !important; }
   }
   var S = initState();
   var F = { land: '', kreis: '', orgType: '', org: '', age: '', cat: '' };
-  var VIEWS = ['start', 'events', 'pate', 'online', 'anbieten', 'ortsclub', 'mitglied', 'betrieb'];
+  var VIEWS = ['start', 'jury', 'events', 'pate', 'online', 'anbieten', 'ortsclub', 'mitglied', 'betrieb'];
   var ANCHOR_VIEW = { beitreten: 'start', faq: 'start', termine: 'start', wegweiser: 'start', fragen: 'start', angebote: 'betrieb', moderation: 'betrieb' };
   var current = 'start';
   var pendingEv = null;
@@ -2055,6 +2166,11 @@ svg[hidden] { display: none !important; }
   }
 
   /* ---------- Mein Bereich ---------- */
+  var THEME_DESC = {
+    rwb: 'Weiß-Rot-Blau: Eine Anspielung auf die bekannte Rennlackierung des 962 aus der Gruppe-C-Zeit, hell, sportlich und klar.',
+    pink: 'Rosa mit Autoteil-Zonen: Ein Augenzwinkern in Richtung der berühmten rosa Sonderlackierung des 917, mit eigener Zeichnung statt der Vorlage.',
+    graphit: 'Schwarz mit weißer Schrift und roten Akzenten: Dunkel, klar und sportlich wie ein Cockpit, die zurückhaltende Variante für alle, die es schlicht mögen.'
+  };
   function tierOf() { var got = PASS_BASE + Object.keys(S.stamped).length; return got >= PASS_GOAL ? 'Stammmitglied' : 'Mitglied'; }
   function mcLines() {
     return '<svg class="mc-lines" viewBox="0 0 400 252" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".6">' +
@@ -2064,6 +2180,20 @@ svg[hidden] { display: none !important; }
       '<path d="M-10 235 C60 195 90 260 160 220 S260 140 330 175 S410 235 430 205" opacity=".12"/>' +
       '<circle cx="335" cy="60" r="95" opacity=".12"/><circle cx="335" cy="60" r="70" opacity=".1"/><circle cx="335" cy="60" r="45" opacity=".08"/></svg>';
   }
+  function zonesSvg() {
+    if (S.cardTheme !== 'pink') return '';
+    return '<svg class="mc-zones" viewBox="0 0 400 252" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      '<g fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" stroke-linecap="round">' +
+      '<path d="M222 6 C232 56 208 92 236 128 S250 206 244 246"/>' +
+      '<path d="M236 128 C290 118 346 140 394 116"/>' +
+      '<path d="M6 170 C70 162 134 180 233 168"/>' +
+      '<path d="M120 170 C124 190 118 204 122 246" opacity=".55"/></g>' +
+      '<g fill="currentColor" font-family="Barlow Semi Condensed, Arial Narrow, Arial, sans-serif" font-weight="600" font-size="9" letter-spacing="2.2">' +
+      '<text x="262" y="98">MOTOR</text><text x="262" y="156">GETRIEBE</text><text x="132" y="186">BREMSEN</text><text x="34" y="186">FAHRWERK</text></g></svg>';
+  }
+  function wmSvg() {
+    return '<svg class="mc-wm" viewBox="0 0 400 252" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="wmp" width="150" height="62" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><text x="0" y="38" font-family="Barlow Semi Condensed, Arial Narrow, Arial, sans-serif" font-weight="600" font-size="19" letter-spacing="5" fill="currentColor">KONZEPT</text></pattern></defs><rect width="400" height="252" fill="url(#wmp)"/></svg>';
+  }
   function cardHTML(forWallet) {
     var m = S.member, st = memberStatus(), minor = memberAge() < 18;
     var emblem = '<span class="mc-emblem" aria-hidden="true">YC</span>';
@@ -2071,7 +2201,7 @@ svg[hidden] { display: none !important; }
     if (S.cardBack && !forWallet) {
       return mcLines() + '<div class="mc mc-back"><h4>Mitgliedskarte</h4><ul><li>Gilt nur mit gültigem Code, nicht übertragbar.</li><li>' + (minor ? 'Eltern-Bestätigung liegt vor.' : 'Für Mitglieder ab 18 ist keine Eltern-Bestätigung nötig.') + '</li><li>Verlust? Karte in „Mein Bereich“ sperren lassen.</li><li>Fragen an die Koordination: Kontakt folgt.</li></ul><p>Konzeptentwurf. Beispielkarte, kein echter Ausweis.</p></div>';
     }
-    return mcLines() + '<div class="mc"><div class="mc-top"><div class="mc-brand">' + emblem + '<div><div class="mc-brandname">Youngster Club</div><div class="mc-brandsub">im Porsche Club Deutschland</div></div></div>' + tier + '</div>' +
+    return mcLines() + zonesSvg() + '<div class="mc"><div class="mc-top"><div class="mc-brand">' + emblem + '<div><div class="mc-brandname">Youngster Club</div><div class="mc-brandsub">Konzept für den PCD</div></div></div>' + tier + '</div>' +
       '<div class="mc-mid"><div class="mc-num"><small>Nr.</small><strong>' + esc(m.num) + '</strong></div><p class="mc-name">' + esc(m.name) + '</p></div>' +
       '<div class="mc-bot"><div class="mc-facts"><div><small>Seit</small><span>' + YEAR + '</span></div><div><small>Gruppe</small><span>' + esc(groupLabel()) + '</span></div><div><small>Region</small><span>' + esc(m.land) + '</span></div></div><div class="mc-qr">' + qrSvg(m.num) + '</div></div></div>';
   }
@@ -2101,7 +2231,7 @@ svg[hidden] { display: none !important; }
     else if (!evs.length && next) { kind = 'note note-success'; icon = 'check'; step = 'Such dir ein Event aus. Das nächste in deinem Bundesland ist „' + esc(next.title) + '“ am ' + esc(fmtShort(next.date)) + '.'; }
     else if (!evs.length) { kind = 'note note-success'; icon = 'check'; step = 'Schau bei den Events vorbei und melde dich zu deinem ersten an.'; }
     else { kind = 'note note-success'; icon = 'check'; step = 'Du hast ' + evs.length + ' Event' + (evs.length > 1 ? 's' : '') + ' vorgemerkt. Bei einer Ausfahrt kannst du einen Paten anfragen.'; }
-    $('#mitglied-body').innerHTML = '<div class="mgrid"><div class="mleft"><div class="mcard th-' + S.cardTheme + '">' + cardHTML() + '</div><div class="themes" role="group" aria-label="Kartendesign"><span class="small">Design:</span><div class="seg">' + [['rwb', 'Weiß-Rot-Blau'], ['pink', 'Rosa'], ['graphit', 'Graphit']].map(function (t) { return '<button type="button" data-theme="' + t[0] + '" aria-pressed="' + (S.cardTheme === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div></div><div class="row"><button type="button" class="btn btn-secondary btn-compact" data-card-flip>' + (S.cardBack ? 'Vorderseite' : 'Rückseite') + '</button><button type="button" class="btn btn-primary btn-compact" data-wallet>Zur Wallet hinzufügen</button></div><p class="small">Platzhalter statt Logo. Sobald der PCD das Markenlogo freigibt, kommt es an diese Stelle. Die Farben sind nur von bekannten Rennfarben inspiriert, keine Nachbildung einer Lackierung.</p></div><div class="mstack">' +
+    $('#mitglied-body').innerHTML = '<div class="mgrid"><div class="mleft"><div class="mcard th-' + S.cardTheme + '">' + cardHTML() + '</div><div class="themes" role="group" aria-label="Kartendesign"><span class="small">Design:</span><div class="seg">' + [['rwb', 'Weiß-Rot-Blau'], ['pink', 'Rosa'], ['graphit', 'Schwarz-Rot']].map(function (t) { return '<button type="button" data-theme="' + t[0] + '" aria-pressed="' + (S.cardTheme === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div></div><div class="row"><button type="button" class="btn btn-secondary btn-compact" data-card-flip>' + (S.cardBack ? 'Vorderseite' : 'Rückseite') + '</button><button type="button" class="btn btn-primary btn-compact" data-wallet>Zur Wallet hinzufügen</button></div><p class="theme-desc">' + THEME_DESC[S.cardTheme] + '</p><p class="small">Platzhalter statt Logo. Sobald der PCD das Markenlogo freigibt, kommt es an diese Stelle. Die Farben sind nur von bekannten Rennfarben inspiriert, die Zonen im Rosa-Design sind eine eigene Zeichnung.</p></div><div class="mstack">' +
       '<section><h2>Nächster Schritt</h2><div class="' + kind + '"><span class="ic">' + svg(icon, 22) + '</span><div class="note-body"><p>' + step + '</p><p><a class="link-pure" href="#events">Zu den Events ' + svg('arrow', 18) + '</a></p></div></div></section>' +
       '<section><h2>Meine Events</h2>' + (evs.length ? '<ul class="mlist">' + evs.map(function (e) {
         return '<li><span class="when">' + esc(fmtShort(e.date)) + ' · ' + esc(e.time) + '</span><span class="what"><b>' + esc(e.title) + '</b><span>' + esc(e.place) + '</span>' + (e.roads ? '<span>' + roadsLink(e.roads, 'Strecke in ROADS') + '</span>' : '') + '</span>' + (e.status === 'ok' ? '<span class="tag tag-success">angemeldet</span>' : '<span class="tag tag-warning">Interesse</span>') + '</li>';
