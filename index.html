@@ -2320,7 +2320,7 @@ svg[hidden] { display: none !important; }
   }
   var LOC = { on: false, lat: 0, lon: 0, label: '', km: 150 };
   var SEL = null, PROFILE = null;
-  function evCoord(e) { var c = findCity((e.place || '') + ' ' + (e.title || '')); return c ? { lat: c[1], lon: c[2], city: c[0] } : null; }
+  function evCoord(e) { var c = findCity(e.place || '') || findCity(e.title || ''); return c ? { lat: c[1], lon: c[2], city: c[0] } : null; }
   function evDist(e) { if (!LOC.on) return null; var c = evCoord(e); return c ? dist(LOC.lat, LOC.lon, c.lat, c.lon) : null; }
   function inRadius(e) { if (!LOC.on) return true; var d = evDist(e); return d !== null && d <= LOC.km; }
 
@@ -2406,6 +2406,7 @@ svg[hidden] { display: none !important; }
       if (LMAP) return;
       var box = $('#lmap'); box.hidden = false; $('#map').setAttribute('hidden', '');
       LMAP = L.map(box, { center: [51.2, 10.4], zoom: 6, minZoom: 5, maxZoom: 18, dragging: !L.Browser.mobile, zoomSnap: 0.5 });
+      LMAP.on('zoomend', function () { if (LGROUP) renderLeaflet(); });
       var tl = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende' }).addTo(LMAP);
       tl.on('tileload', function () { LTILES = true; });
       LGROUP = L.layerGroup().addTo(LMAP);
@@ -2424,6 +2425,51 @@ svg[hidden] { display: none !important; }
     if (LOC.on) LMAP.fitBounds(L.circle([LOC.lat, LOC.lon], { radius: LOC.km * 1000 }).getBounds(), { padding: [24, 24] });
     else LMAP.setView([51.2, 10.4], 6);
   }
+  /* Punkte ohne Überdeckung anordnen: Events am selben Ort bilden eine Traube, nahe Orte weichen sich aus. */
+  function spreadPins(groups, project, gap, keep) {
+    var pins = [];
+    Object.keys(groups).forEach(function (k, gi) {
+      var g = groups[k], n = g.length, a = project(g[0].c), r = n < 2 ? 0 : gap / (2 * Math.sin(Math.PI / n));
+      var start = n === 2 ? (gi % 2 ? 0.7 : -0.7) : n === 3 ? (gi % 2 ? Math.PI / 2 : -Math.PI / 2) : (gi % 2 ? -1.15 : -1.9);
+      g.forEach(function (it, i) {
+        var w = start + i * 2 * Math.PI / n, x = a.x + r * Math.cos(w), y = a.y + r * Math.sin(w);
+        pins.push({ it: it, key: k, ax: a.x, ay: a.y, hx: x, hy: y, x: x, y: y });
+      });
+    });
+    for (var t = 0; t < 300; t++) {
+      if (t < 200) pins.forEach(function (p) { p.x += (p.hx - p.x) * 0.04; p.y += (p.hy - p.y) * 0.04; });
+      for (var i = 0; i < pins.length; i++) for (var j = i + 1; j < pins.length; j++) {
+        var p = pins[i], q = pins[j], dx = q.x - p.x, dy = q.y - p.y, d = Math.sqrt(dx * dx + dy * dy);
+        var need = p.key === q.key ? gap : gap + 8;
+        if (d >= need) continue;
+        if (d < 0.01) { dx = 0.6; dy = 0.8; d = 1; }
+        var m = (need - d) / 2 / d;
+        p.x -= dx * m; p.y -= dy * m; q.x += dx * m; q.y += dy * m;
+      }
+      if (keep) pins.forEach(keep);
+    }
+    return pins;
+  }
+  /* Ortsname neben die eigenen Punkte setzen: nichts verdecken und nicht näher an fremden Punkten stehen */
+  function placeLabel(text, key, box, pins, taken) {
+    var w = text.length * 6.3, cx = (box.x1 + box.x2) / 2, cy = (box.y1 + box.y2) / 2;
+    var spots = [[cx, box.y2 + 26, 'middle'], [box.x2 + 17, cy + 4, 'start'], [box.x1 - 17, cy + 4, 'end'], [cx, box.y1 - 18, 'middle'],
+      [box.x2 + 9, box.y2 + 20, 'start'], [box.x1 - 9, box.y2 + 20, 'end'], [box.x2 + 9, box.y1 - 12, 'start'], [box.x1 - 9, box.y1 - 12, 'end']];
+    var best = null;
+    spots.forEach(function (s, nr) {
+      var x1 = s[2] === 'middle' ? s[0] - w / 2 : s[2] === 'start' ? s[0] : s[0] - w, r = { x1: x1, x2: x1 + w, y1: s[1] - 10, y2: s[1] + 3 };
+      var hits = 0, own = 1e9, other = 1e9;
+      pins.forEach(function (p) {
+        var px = Math.max(r.x1, Math.min(p.x, r.x2)), py = Math.max(r.y1, Math.min(p.y, r.y2)), d = Math.sqrt(Math.pow(p.x - px, 2) + Math.pow(p.y - py, 2));
+        if (d < 14) hits++;
+        if (p.key === key) own = Math.min(own, d); else other = Math.min(other, d);
+      });
+      taken.forEach(function (o) { if (r.x1 < o.x2 && r.x2 > o.x1 && r.y1 < o.y2 && r.y2 > o.y1) hits++; });
+      var score = hits * 100 + (other < own + 3 ? 10 : 0) + nr;
+      if (!best || score < best.score) best = { x: s[0], y: s[1], anchor: s[2], rect: r, score: score };
+    });
+    return best;
+  }
   function renderMap() { if (LMAP) renderLeaflet(); else renderSvgMap(); }
   function renderLeaflet() {
     LGROUP.clearLayers();
@@ -2434,17 +2480,14 @@ svg[hidden] { display: none !important; }
       L.circleMarker([LOC.lat, LOC.lon], { radius: 8, color: '#ffffff', weight: 3, fillColor: '#1a44ea', fillOpacity: 1, interactive: false }).addTo(LGROUP);
     }
     var selLatLng = null;
-    Object.keys(groups).forEach(function (k) {
-      var g = groups[k];
-      g.forEach(function (it, i) {
-        var e = it.e, inn = !LOC.on || inRadius(e), n = participants(e).length, off = (i - (g.length - 1) / 2) * 32;
-        var icon = L.divIcon({ className: 'lp-wrap', html: '<div class="lpin ' + (inn ? 'in' : 'out') + (SEL === e.id ? ' sel' : '') + '">' + n + '</div>', iconSize: [28, 28], iconAnchor: [14 - off, 14] });
+    spreadPins(groups, function (c) { return LMAP.project([c.lat, c.lon], LMAP.getZoom()); }, 31).forEach(function (p) {
+        var it = p.it, e = it.e, inn = !LOC.on || inRadius(e), n = participants(e).length, ox = Math.round(p.x - p.ax), oy = Math.round(p.y - p.ay);
+        var icon = L.divIcon({ className: 'lp-wrap', html: '<div class="lpin ' + (inn ? 'in' : 'out') + (SEL === e.id ? ' sel' : '') + '">' + n + '</div>', iconSize: [28, 28], iconAnchor: [14 - ox, 14 - oy] });
         var m = L.marker([it.c.lat, it.c.lon], { icon: icon, keyboard: true, title: e.title + ', ' + fmtShort(e.date) + ', ' + it.c.city + ', ' + n + ' dabei', zIndexOffset: SEL === e.id ? 1000 : 0 });
-        m.bindTooltip(esc(e.title) + ' · ' + esc(it.c.city), { direction: 'top', offset: [0, -14] });
+        m.bindTooltip(esc(e.title) + ' · ' + esc(it.c.city), { direction: 'top', offset: [ox, oy - 14] });
         m.on('click', function () { SEL = e.id; renderMap(); renderMapPanel(); var pn = $('#mappanel'); if (pn && pn.scrollIntoView) pn.scrollIntoView({ block: 'nearest' }); });
         m.addTo(LGROUP);
         if (SEL === e.id) selLatLng = [it.c.lat, it.c.lon];
-      });
     });
     if (SEL !== LASTSEL && selLatLng) LMAP.panTo(selLatLng);
     LASTSEL = SEL;
@@ -2456,19 +2499,29 @@ svg[hidden] { display: none !important; }
     var h = '<polygon class="m-land" points="' + OUT.map(function (p) { return mx(p[0]).toFixed(1) + ',' + my(p[1]).toFixed(1); }).join(' ') + '"/>';
     var evs = upcoming(), groups = {}, pinCities = {};
     evs.forEach(function (e) { var c = evCoord(e); if (!c) return; var k = c.lat + ',' + c.lon; (groups[k] = groups[k] || []).push({ e: e, c: c }); pinCities[c.city] = true; });
+    var pins = spreadPins(groups, function (c) { return { x: mx(c.lon), y: my(c.lat) }; }, 30, function (p) { if (p.x < 250 && !inGermany(55.15 - p.y / 100, (p.x - 10) / 62.9 + 5.8)) p.x += 1.5; }), boxes = {}, labels = {}, taken = [];
+    pins.forEach(function (p) {
+      var bx = boxes[p.key] || (boxes[p.key] = { x1: p.x, x2: p.x, y1: p.y, y2: p.y, city: p.it.c.city });
+      bx.x1 = Math.min(bx.x1, p.x); bx.x2 = Math.max(bx.x2, p.x); bx.y1 = Math.min(bx.y1, p.y); bx.y2 = Math.max(bx.y2, p.y);
+    });
+    function crowd(k) { var b = boxes[k]; return pins.filter(function (p) { return p.key !== k && p.x > b.x1 - 60 && p.x < b.x2 + 60 && p.y > b.y1 - 45 && p.y < b.y2 + 45; }).length; }
+    Object.keys(boxes).sort(function (a, b) { return crowd(b) - crowd(a); }).forEach(function (k) { var l = placeLabel(boxes[k].city, k, boxes[k], pins, taken); taken.push(l.rect); labels[k] = l; });
     ['Hamburg', 'Berlin', 'Köln', 'Frankfurt', 'München', 'Stuttgart', 'Leipzig', 'Hannover', 'Dresden', 'Bremen'].forEach(function (n) {
       if (pinCities[n]) return;
       var c = CITIES.filter(function (x) { return x[0] === n; })[0]; if (!c) return;
-      h += '<circle class="m-dot" cx="' + mx(c[2]).toFixed(1) + '" cy="' + my(c[1]).toFixed(1) + '" r="2.5"/><text class="m-city" x="' + (mx(c[2]) + 6).toFixed(1) + '" y="' + (my(c[1]) + 4).toFixed(1) + '">' + esc(n) + '</text>';
+      var x = mx(c[2]), y = my(c[1]), w = n.length * 5.8, right = { x1: x + 6, x2: x + 6 + w, y1: y - 6, y2: y + 5 }, left = { x1: x - 6 - w, x2: x - 6, y1: y - 6, y2: y + 5 };
+      function free(r) { return !taken.some(function (o) { return r.x1 < o.x2 && r.x2 > o.x1 && r.y1 < o.y2 && r.y2 > o.y1; }) && !pins.some(function (p) { var px = Math.max(r.x1, Math.min(p.x, r.x2)), py = Math.max(r.y1, Math.min(p.y, r.y2)); return Math.pow(p.x - px, 2) + Math.pow(p.y - py, 2) < 225; }); }
+      var side = free(right) ? right : free(left) ? left : null; if (!side) return;
+      taken.push(side);
+      h += '<circle class="m-dot" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2.5"/><text class="m-city" x="' + side.x1.toFixed(1) + '" y="' + (y + 4).toFixed(1) + '">' + esc(n) + '</text>';
     });
     if (LOC.on) h += '<circle class="m-rad" cx="' + mx(LOC.lon).toFixed(1) + '" cy="' + my(LOC.lat).toFixed(1) + '" r="' + (LOC.km * 0.8993).toFixed(1) + '"/>';
-    Object.keys(groups).forEach(function (k) {
-      var g = groups[k];
-      g.forEach(function (it, i) {
-        var e = it.e, x = mx(it.c.lon) + (i - (g.length - 1) / 2) * 24, y = my(it.c.lat);
-        var inn = !LOC.on || inRadius(e), n = participants(e).length;
-        h += '<g class="pin ' + (inn ? 'in' : 'out') + (SEL === e.id ? ' sel' : '') + '" data-sel-ev="' + esc(e.id) + '" tabindex="0" role="button" aria-label="' + esc(e.title + ', ' + fmtShort(e.date) + ', ' + it.c.city + ', ' + n + ' dabei') + '"><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="13"/><text class="pn" x="' + x.toFixed(1) + '" y="' + (y + 4.5).toFixed(1) + '">' + n + '</text>' + (i === 0 ? '<text class="pl" x="' + mx(it.c.lon).toFixed(1) + '" y="' + (y + 30).toFixed(1) + '">' + esc(it.c.city) + '</text>' : '') + '</g>';
-      });
+    var done = {};
+    pins.forEach(function (p) {
+      var it = p.it, e = it.e, x = p.x, y = p.y, l = labels[p.key], first = !done[p.key];
+      done[p.key] = true;
+      var inn = !LOC.on || inRadius(e), n = participants(e).length;
+      h += '<g class="pin ' + (inn ? 'in' : 'out') + (SEL === e.id ? ' sel' : '') + '" data-sel-ev="' + esc(e.id) + '" tabindex="0" role="button" aria-label="' + esc(e.title + ', ' + fmtShort(e.date) + ', ' + it.c.city + ', ' + n + ' dabei') + '"><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="13"/><text class="pn" x="' + x.toFixed(1) + '" y="' + (y + 4.5).toFixed(1) + '">' + n + '</text>' + (first ? '<text class="pl" style="text-anchor:' + l.anchor + '" x="' + l.x.toFixed(1) + '" y="' + l.y.toFixed(1) + '">' + esc(it.c.city) + '</text>' : '') + '</g>';
     });
     if (LOC.on) h += '<circle class="m-me" cx="' + mx(LOC.lon).toFixed(1) + '" cy="' + my(LOC.lat).toFixed(1) + '" r="7"/>';
     el.innerHTML = h;
