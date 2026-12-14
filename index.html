@@ -530,9 +530,6 @@ tbody tr:hover { background: var(--frosted-soft); }
 .seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: var(--r-xl); background: var(--frosted); justify-self: start; }
 .seg button { border: 0; border-radius: var(--r-lg); padding: 10px 16px; background: transparent; color: var(--primary); font: 400 var(--t-xs) var(--f-text); cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--raised); box-shadow: 0 3px 8px rgba(0, 0, 0, .16); }
-.decide { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--c-lower); }
-.decide li { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid var(--c-lower); }
-.decide b { font: 600 var(--t-md)/1.3 var(--f-display); }
 /* Strecke aus ROADS */
 .rt { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: start; margin-top: 4px; padding: 14px 16px; border-radius: var(--r-2xl); background: var(--canvas); }
 .rt-ic { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--frosted); color: var(--primary); }
@@ -544,7 +541,6 @@ tbody tr:hover { background: var(--frosted-soft); }
 .share { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .share h3 { font: 600 var(--t-lg)/1.2 var(--f-display); margin: 4px 0 12px; }
 .share ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 8px; color: var(--c-high); }
-.decide span { color: var(--c-high); }
 
 /* Footer */
 .foot { margin-top: var(--s-2xl); padding-block: var(--s-xl) var(--s-md); background: var(--surface); color: var(--c-high); font-size: var(--t-xs); }
@@ -764,7 +760,6 @@ a.mg { display: grid; gap: 8px; text-decoration: none; }
   .acts .tile { aspect-ratio: 4 / 3; }
   .ev { grid-template-columns: minmax(0, 1fr); }
   .ev-act .btn { width: 100%; }
-  .decide li, .mlist li, .summary li { grid-template-columns: minmax(0, 1fr); }
   .offer { grid-template-columns: minmax(0, 1fr); }
   .share { grid-template-columns: minmax(0, 1fr); }
   .offer-act { justify-content: flex-start; }
@@ -1066,7 +1061,7 @@ a.mg { display: grid; gap: 8px; text-decoration: none; }
           <li><a href="#pate"><span class="jp-n">4</span><span class="jp-t"><b>Pate-Programm</b><small>Clubmitglieder nehmen junge Leute im eigenen Auto mit.</small></span><span data-icon="arrow" data-size="22"></span></a></li>
           <li><a href="#online"><span class="jp-n">5</span><span class="jp-t"><b>Online</b><small>Moderierte Gruppen, Online-Events und E-Sport, mit Schutzregeln.</small></span><span data-icon="arrow" data-size="22"></span></a></li>
           <li><a href="#mitglied"><span class="jp-n">6</span><span class="jp-t"><b>Mein Bereich</b><small>Die Sicht eines Mitglieds, mit digitalem Mitgliedsausweis.</small></span><span data-icon="arrow" data-size="22"></span></a></li>
-          <li><a href="#betrieb"><span class="jp-n">7</span><span class="jp-t"><b>Vorstandssicht</b><small>Freigaben, Moderation und die offenen Entscheidungen für den Vorstand.</small></span><span data-icon="arrow" data-size="22"></span></a></li>
+          <li><a href="#betrieb"><span class="jp-n">7</span><span class="jp-t"><b>Vorstandssicht</b><small>Freigaben und Moderation.</small></span><span data-icon="arrow" data-size="22"></span></a></li>
         </ol>
       </div>
 
@@ -1513,21 +1508,6 @@ a.mg { display: grid; gap: 8px; text-decoration: none; }
           <div class="card"><p class="eyebrow">Youngster-Plattform</p><h3>Die Menschen</h3><ul><li>Mitgliedschaft und Einwilligung der Eltern</li><li>Freie Beifahrerplätze vergeben</li><li>Angebote der Clubs prüfen und freigeben</li><li>Paten zuordnen, Anmeldelisten für die Clubs</li></ul></div>
         </div>
         <p class="small fine">Stand November 2026, laut App Store und roads.porsche.com. Ob der Club ROADS offiziell empfehlen darf, ist noch nicht mit Porsche abgestimmt. <a class="link-pure" href="https://roads.porsche.com/de" target="_blank" rel="noopener">Zu ROADS <span data-icon="arrow" data-size="18"></span></a></p>
-      </div>
-
-      <div class="block">
-        <h2>Offene Entscheidungen für den Vorstand</h2>
-        <p class="sub">Was geklärt sein muss, bevor aus dem Entwurf ein Betrieb wird.</p>
-        <ul class="decide">
-          <li><b>Name und Marke</b><span>Darf „Porsche“ im Namen und Auftritt stehen, mit welchem Logo und mit welcher Schrift? Klärung mit der Porsche AG.</span></li>
-          <li><b>Minderjährige</b><span>Einwilligung, Aufsicht und Versicherung bei Ausfahrten und Werksbesuchen. Dazu: Dürfen Namen und Profilbilder Minderjähriger für andere Mitglieder sichtbar sein, und dürfen sich Mitglieder unter und über 18 Direktnachrichten schreiben? In der Demo sind sie zwischen unter und über 18 Jahren gesperrt. Für den Echtbetrieb rechtlich prüfen lassen, ebenso den Text des Haftungsausschlusses.</span></li>
-          <li><b>Datenschutz</b><span>Wer ist verantwortlich, wo liegen die Daten, wie läuft die Eltern-Bestätigung?</span></li>
-          <li><b>ROADS by Porsche</b><span>Darf der Club die App offiziell empfehlen und verlinken, und ab welchem Alter dürfen Mitglieder sie nutzen? Die Datenschutzerklärung nennt kein Mindestalter. Klärung mit dem Community Management von Porsche Deutschland.</span></li>
-          <li><b>Beitrag</b><span>Höhe, und was davon bei Region und PCD bleibt. Hier steht 24 € als Annahme.</span></li>
-          <li><b>Koordination</b><span>Wer im Youngster-Vorstand prüft die Angebote der Clubs und die Anträge, und gibt es eine Aufwandsentschädigung?</span></li>
-          <li><b>Porsche Zentren</b><span>Wie und wann informiert die Porsche Deutschland GmbH die Zentren über den Youngster Club?</span></li>
-          <li><b>Erfolgsmaß</b><span>Woran der Vorstand nach einem Jahr sieht, dass es funktioniert: Mitglieder, Altersschnitt, Ausfahrten pro Club, Wechsel in Ortsclubs.</span></li>
-        </ul>
       </div>
 
       <div class="block">
