@@ -1167,7 +1167,7 @@ a.mg { display: grid; gap: 8px; text-decoration: none; }
               <span class="select-wrap"><select class="select" id="f-age"><option value="">Alle</option><option value="15">12–15</option><option value="17">16–17</option><option value="30">18–30</option></select><span data-icon="chevron" data-size="20"></span></span>
             </label>
             <label class="field" for="f-cat"><span class="label">Format</span>
-              <span class="select-wrap"><select class="select" id="f-cat"><option value="">Alle</option><option>Sim-Racing</option><option>Werkstatt</option><option>Foto</option><option>Museum, Werk &amp; Zentrum</option><option>Ausfahrt</option><option>Renntag</option></select><span data-icon="chevron" data-size="20"></span></span>
+              <span class="select-wrap"><select class="select" id="f-cat"><option value="">Alle</option><option>Sim-Racing</option><option>Werkstatt</option><option>Foto</option><option>Museum, Werk &amp; Zentrum</option><option>Ausfahrt</option><option>Renntag</option><option>Clubabend</option></select><span data-icon="chevron" data-size="20"></span></span>
             </label>
             <div class="field span2"><span class="label" id="f-orgtype-l">Veranstalter</span>
               <div class="seg" role="group" aria-labelledby="f-orgtype-l" id="f-orgtype"><button type="button" data-orgtype="" aria-pressed="true">Alle</button><button type="button" data-orgtype="ortsclub" aria-pressed="false">Ortsclub</button><button type="button" data-orgtype="modellclub" aria-pressed="false">Modellclub</button><button type="button" data-orgtype="youngster" aria-pressed="false">Youngster Club</button><button type="button" data-orgtype="zentrum" aria-pressed="false">Porsche Zentrum</button></div>
@@ -1273,7 +1273,10 @@ a.mg { display: grid; gap: 8px; text-decoration: none; }
               <input class="input" type="text" id="wz-title" maxlength="60" autocomplete="off" placeholder="z. B. Werkstatt-Abend mit Ölwechsel-Workshop">
             </label>
             <label class="field" for="wz-wcat" data-only="event" hidden><span class="label">Format</span>
-              <span class="select-wrap"><select class="select" id="wz-wcat"><option>Werkstatt</option><option>Sim-Racing</option><option>Foto</option><option>Museum, Werk &amp; Zentrum</option><option>Renntag</option></select><span data-icon="chevron" data-size="22"></span></span>
+              <span class="select-wrap"><select class="select" id="wz-wcat"><option>Werkstatt</option><option>Sim-Racing</option><option>Foto</option><option>Museum, Werk &amp; Zentrum</option><option>Renntag</option><option>Clubabend</option><option value="__own">Eigene Kategorie …</option></select><span data-icon="chevron" data-size="22"></span></span>
+            </label>
+            <label class="field" for="wz-owncat" id="wz-owncat-wrap" hidden><span class="label">Name Ihrer Kategorie</span>
+              <input class="input" type="text" id="wz-owncat" maxlength="30" autocomplete="off" placeholder="z. B. Stammtisch">
             </label>
             <label class="field" for="wz-meet"><span class="label">Treffpunkt</span>
               <input class="input" type="text" id="wz-meet" autocomplete="off" placeholder="z. B. Porsche Zentrum Hannover, Kundenparkplatz">
@@ -1971,7 +1974,7 @@ a.mg { display: grid; gap: 8px; text-decoration: none; }
     var o = {
       id: String(id), club: str(d.club, 90), contact: str(d.contact, 60), date: str(d.date, 10), time: str(d.time, 5),
       meet: str(d.meet, 120), route: str(d.route, 140), roads: normRoads(str(d.roads, 200)), note: str(d.note, 300), seats: Math.round(Number(d.seats)),
-      minAge: [12, 14, 16, 18].indexOf(Number(d.minAge)) > -1 ? Number(d.minAge) : 16, status: d.status === 'freigegeben' ? 'freigegeben' : 'neu', kind: d.kind === 'event' ? 'event' : 'tour', title: str(d.title, 60), cat: str(d.cat, 20), city: str(d.city, 40), rideSeats: Math.max(0, Math.min(10, Math.round(Number(d.rideSeats)) || 0)),
+      minAge: [12, 14, 16, 18].indexOf(Number(d.minAge)) > -1 ? Number(d.minAge) : 16, status: d.status === 'freigegeben' ? 'freigegeben' : 'neu', kind: d.kind === 'event' ? 'event' : 'tour', title: str(d.title, 60), cat: str(d.cat, 30), city: str(d.city, 40), rideSeats: Math.max(0, Math.min(10, Math.round(Number(d.rideSeats)) || 0)),
       createdAt: Number(d.createdAt) || 0, signups: {}
     };
     if (!o.club || !/^\d{4}-\d{2}-\d{2}$/.test(o.date) || !/^\d{2}:\d{2}$/.test(o.time) || !(o.seats >= 1 && o.seats <= (o.kind === 'event' ? 60 : 30)) || (o.kind === 'event' && !o.title)) return null;
@@ -2000,11 +2003,11 @@ a.mg { display: grid; gap: 8px; text-decoration: none; }
   function offerGeo(o) { var c = findCity(o.city + ' ' + o.meet), g = c && GEO[c[0]]; return g ? { land: g[0], kreis: g[1] } : { land: '', kreis: '' }; }
   function offerEvent(o) {
     var tour = o.kind !== 'event';
-    var CI = { 'Sim-Racing': 'sim', 'Werkstatt': 'werkstatt', 'Foto': 'foto', 'Museum, Werk & Zentrum': 'museum', 'Renntag': 'renntage', 'Ausfahrt': 'ausfahrt' };
-    var cat = tour ? 'Ausfahrt' : (CI[o.cat] ? o.cat : 'Werkstatt');
+    var CI = { 'Sim-Racing': 'sim', 'Werkstatt': 'werkstatt', 'Foto': 'foto', 'Museum, Werk & Zentrum': 'museum', 'Renntag': 'renntage', 'Ausfahrt': 'ausfahrt', 'Clubabend': 'klassik' };
+    var cat = tour ? 'Ausfahrt' : (o.cat || 'Werkstatt');
     var place = o.city && o.meet.toLowerCase().indexOf(o.city.toLowerCase()) < 0 ? o.meet + ', ' + o.city : o.meet;
     var note = tour ? (o.note || 'Freie Beifahrerplätze bei Mitgliedern des Clubs.') : shortClub(o.club) + ': ' + (o.note || 'Offen für junge Mitglieder.') + (o.rideSeats ? ' ' + o.rideSeats + ' Beifahrersitze für die Anreise.' : '');
-    return { id: 'a-' + o.id, offerId: o.id, title: tour ? 'Ausfahrt: ' + shortClub(o.club) : o.title, date: o.date, time: o.time, place: place, geoText: o.city + ' ' + o.meet, org: MODELLCLUBS.indexOf(o.club) > -1 ? 'modellclub' : ZENTREN[o.club] ? 'zentrum' : 'ortsclub', orgName: shortClub(o.club), cat: cat, img: CI[cat], minAge: o.minAge, spots: o.seats, free: o.seats, status: 'ok', pate: tour, fromClub: true, note: note, route: o.route ? { name: o.route } : null, roads: o.roads };
+    return { id: 'a-' + o.id, offerId: o.id, title: tour ? 'Ausfahrt: ' + shortClub(o.club) : o.title, date: o.date, time: o.time, place: place, geoText: o.city + ' ' + o.meet, org: MODELLCLUBS.indexOf(o.club) > -1 ? 'modellclub' : ZENTREN[o.club] ? 'zentrum' : 'ortsclub', orgName: shortClub(o.club), cat: cat, img: Object.prototype.hasOwnProperty.call(CI, cat) ? CI[cat] : 'klassik', minAge: o.minAge, spots: o.seats, free: o.seats, status: 'ok', pate: tour, fromClub: true, note: note, route: o.route ? { name: o.route } : null, roads: o.roads };
   }
   function allEvents() {
     return EVENTS.concat(offers().filter(function (o) { return o.status === 'freigegeben'; }).map(offerEvent))
@@ -2143,7 +2146,18 @@ a.mg { display: grid; gap: 8px; text-decoration: none; }
     if (ok && freeSeats(e) <= 0) return '<button type="button" class="btn btn-secondary" disabled>Ausgebucht</button>';
     return '<button type="button" class="btn btn-primary" data-ev="' + esc(e.id) + '">' + (ok ? 'Anmelden' : 'Interesse melden') + '</button>';
   }
+  var BASE_CATS = ['Sim-Racing', 'Werkstatt', 'Foto', 'Museum, Werk & Zentrum', 'Ausfahrt', 'Renntag', 'Clubabend'];
+  function canonCat(v) { var t = String(v || '').trim(); return BASE_CATS.filter(function (c) { return c.toLowerCase() === t.toLowerCase(); })[0] || t; }
+  function renderCatFilter() {
+    var extra = [];
+    upcoming().forEach(function (e) { if (BASE_CATS.indexOf(e.cat) < 0 && extra.indexOf(e.cat) < 0) extra.push(e.cat); });
+    var cats = BASE_CATS.concat(extra.sort(function (a, b) { return a.localeCompare(b, 'de'); }));
+    if (F.cat && cats.indexOf(F.cat) < 0) F.cat = '';
+    $('#f-cat').innerHTML = '<option value="">Alle</option>' + cats.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('');
+    $('#f-cat').value = F.cat;
+  }
   function renderEvents() {
+    renderCatFilter();
     var all = upcoming();
     var list = all.filter(function (e) { return evMatch(e, ''); });
     var filtered = !!(F.land || F.kreis || F.orgType || F.org || F.age || F.cat || LOC.on);
@@ -3003,13 +3017,14 @@ a.mg { display: grid; gap: 8px; text-decoration: none; }
 
   /* ---------- Ausfahrt anbieten (Assistent) ---------- */
   var W;
-  function wizardDefaults() { return { step: 1, kind: 'tour', club: '', contact: '', title: '', cat: 'Werkstatt', city: '', date: '', other: false, time: '10:00', meet: '', route: '', roads: '', seats: 4, rideSeats: 0, minAge: 16, note: '', done: false }; }
+  function wizardDefaults() { return { step: 1, kind: 'tour', club: '', contact: '', title: '', cat: 'Werkstatt', own: false, city: '', date: '', other: false, time: '10:00', meet: '', route: '', roads: '', seats: 4, rideSeats: 0, minAge: 16, note: '', done: false }; }
   W = wizardDefaults();
   var OC = { club: '', contact: '', del: '' };
   function syncOc() { var s = $('#oc-club'), c = $('#oc-contact'); if (s) s.value = OC.club; if (c) c.value = OC.contact; }
   function applyKind() {
     var ev = W.kind === 'event';
     $$('[data-only]').forEach(function (el) { el.hidden = el.getAttribute('data-only') !== W.kind; });
+    $('#wz-owncat-wrap').hidden = !(ev && W.own);
     $$('[data-wkind]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-wkind') === W.kind ? 'true' : 'false'); });
     $('#wz-kind-h').textContent = ev ? 'Zum Beispiel Werkstatt-Abend, Fotowalk, Sim-Abend oder Museumsbesuch. Sie legen die Plätze für junge Mitglieder fest.' : 'Eine Ausfahrt mit freien Beifahrersitzen für junge Mitglieder.';
     $('#wz-s3h').textContent = ev ? 'Wie viele junge Mitglieder können teilnehmen?' : 'Wie viele junge Leute können mitfahren?';
@@ -3105,7 +3120,7 @@ a.mg { display: grid; gap: 8px; text-decoration: none; }
   function syncWizardFields() {
     clubSel.value = W.club; $('#wz-contact').value = W.contact; timeSel.value = W.time;
     $('#wz-meet').value = W.meet; $('#wz-route').value = W.route; $('#wz-roads').value = W.roads; $('#wz-note').value = W.note;
-    $('#wz-title').value = W.title; $('#wz-city').value = W.city; $('#wz-wcat').value = W.cat; applyKind();
+    $('#wz-title').value = W.title; $('#wz-city').value = W.city; $('#wz-wcat').value = W.own ? '__own' : W.cat; $('#wz-owncat').value = W.own ? W.cat : ''; applyKind();
     $('#wz-seats').textContent = W.seats;
     $$('[data-age]').forEach(function (b) { b.setAttribute('aria-pressed', Number(b.getAttribute('data-age')) === W.minAge ? 'true' : 'false'); });
     renderDateChoices();
@@ -3147,6 +3162,7 @@ a.mg { display: grid; gap: 8px; text-decoration: none; }
       if (!W.date) return wzFail('Bitte wählen Sie ein Datum.', W.other ? $('#wz-date') : $('#wz-dates .choice')), false;
       if (W.date < TODAY_ISO) return wzFail('Dieses Datum liegt in der Vergangenheit. Bitte wählen Sie ein anderes.', $('#wz-date')), false;
       if (W.kind === 'event' && !W.title) return wzFail('Bitte geben Sie der Veranstaltung einen Titel.', $('#wz-title')), false;
+      if (W.kind === 'event' && !W.cat) return wzFail('Bitte geben Sie Ihrer Kategorie einen Namen.', $('#wz-owncat')), false;
       if (!W.meet) return wzFail('Bitte geben Sie einen Treffpunkt an.', $('#wz-meet')), false;
       if (!findCity(W.city + ' ' + W.meet)) return wzFail('Bitte wählen Sie die Stadt aus der Liste, damit der Termin auf der Karte erscheint. Ist Ihr Ort nicht dabei, nehmen Sie die nächstgelegene Stadt.', $('#wz-city')), false;
       if (W.kind !== 'event' && W.roads && !normRoads(W.roads)) return wzFail('Bitte fügen Sie einen Link von roads.porsche.com oder einen Routencode ein. Sie können das Feld auch leer lassen.', $('#wz-roads')), false;
@@ -3158,7 +3174,7 @@ a.mg { display: grid; gap: 8px; text-decoration: none; }
       ['Art', W.kind === 'event' ? 'Veranstaltung' : 'Tour oder Ausfahrt', 1], ['Club', W.club, 1], ['Ansprechpartner', W.contact, 1],
       ['Termin', fmtLong(W.date) + ', ' + W.time + ' Uhr', 2], ['Treffpunkt', W.meet + (W.city && W.meet.toLowerCase().indexOf(W.city.toLowerCase()) < 0 ? ', ' + W.city : ''), 2]
     ];
-    if (W.kind === 'event') rows.splice(3, 0, ['Titel', W.title, 2], ['Format', W.cat, 2]);
+    if (W.kind === 'event') rows.splice(3, 0, ['Titel', W.title, 2], ['Format', canonCat(W.cat), 2]);
     if (W.kind !== 'event' && W.route) rows.push(['Strecke oder Ziel', W.route, 2]);
     if (W.kind !== 'event' && W.roads) rows.push(['Route aus ROADS', normRoads(W.roads), 2]);
     rows.push(['Plätze', W.seats + (W.kind === 'event' ? ' Plätze für junge Mitglieder' : ' Beifahrerplätze') + ', ab ' + W.minAge + (W.minAge < 18 ? ', unter 18 mit Einwilligung der Eltern' : ''), 3]);
@@ -3175,11 +3191,11 @@ a.mg { display: grid; gap: 8px; text-decoration: none; }
     W.contact = $('#wz-contact').value.trim(); W.meet = $('#wz-meet').value.trim(); W.route = $('#wz-route').value.trim(); W.roads = $('#wz-roads').value.trim(); W.note = $('#wz-note').value.trim();
     if (W.step < 4) { if (validateStep(W.step)) showStep(W.step + 1, true); return; }
     if (submitting) return;
-    var bad = (!W.club || !W.contact) ? 1 : (!W.date || W.date < TODAY_ISO || !W.meet || !findCity(W.city + ' ' + W.meet) || (W.kind === 'event' && !W.title) || (W.kind !== 'event' && W.roads && !normRoads(W.roads))) ? 2 : 0;
+    var bad = (!W.club || !W.contact) ? 1 : (!W.date || W.date < TODAY_ISO || !W.meet || !findCity(W.city + ' ' + W.meet) || (W.kind === 'event' && (!W.title || !W.cat)) || (W.kind !== 'event' && W.roads && !normRoads(W.roads))) ? 2 : 0;
     if (bad) { showStep(bad, true); validateStep(bad); return; }
     submitting = true;
     var ev = W.kind === 'event';
-    var body = { kind: W.kind, club: W.club, contact: W.contact, title: ev ? W.title : '', cat: ev ? W.cat : 'Ausfahrt', city: W.city, date: W.date, time: W.time, meet: W.meet, route: ev ? '' : W.route, roads: ev ? '' : normRoads(W.roads), note: W.note, seats: W.seats, rideSeats: ev ? W.rideSeats : 0, minAge: W.minAge, status: 'neu', createdAt: Date.now(), signups: {} };
+    var body = { kind: W.kind, club: W.club, contact: W.contact, title: ev ? W.title : '', cat: ev ? canonCat(W.cat) : 'Ausfahrt', city: W.city, date: W.date, time: W.time, meet: W.meet, route: ev ? '' : W.route, roads: ev ? '' : normRoads(W.roads), note: W.note, seats: W.seats, rideSeats: ev ? W.rideSeats : 0, minAge: W.minAge, status: 'neu', createdAt: Date.now(), signups: {} };
     var btn = $('#wz-next'); btn.disabled = true;
     createOffer(body).then(function () {
       OC.club = body.club; OC.contact = body.contact; OC.del = ''; syncOc();
@@ -3200,7 +3216,8 @@ a.mg { display: grid; gap: 8px; text-decoration: none; }
   });
   clubSel.addEventListener('change', function () { W.club = clubSel.value; clearWzError(); });
   timeSel.addEventListener('change', function () { W.time = timeSel.value; });
-  $('#wz-wcat').addEventListener('change', function (e) { W.cat = e.target.value; });
+  $('#wz-wcat').addEventListener('change', function (e) { W.own = e.target.value === '__own'; W.cat = W.own ? $('#wz-owncat').value.trim() : e.target.value; applyKind(); clearWzError(); if (W.own) $('#wz-owncat').focus(); });
+  $('#wz-owncat').addEventListener('input', function (e) { W.cat = e.target.value.trim(); });
   $('#oc-club').addEventListener('change', function (e) { OC.club = e.target.value; OC.del = ''; renderOc(); });
   $('#oc-contact').addEventListener('input', function (e) { OC.contact = e.target.value.trim(); });
   $('#wz-date').addEventListener('change', function (e) { W.date = e.target.value; clearWzError(); });
