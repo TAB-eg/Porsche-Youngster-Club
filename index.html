@@ -632,7 +632,6 @@ svg[hidden] { display: none !important; }
 .gmsg.me { justify-self: end; background: var(--primary); color: var(--canvas); }
 .gmsg .who { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: var(--t-xs); color: var(--c-medium); }
 .gmsg.me .who > span:first-child { color: var(--canvas); }
-.gmsg.me .tag { background: var(--canvas); }
 .gnew { justify-self: center; font-size: var(--t-xs); font-weight: 600; color: var(--info); }
 .gcta { display: grid; gap: 10px; }
 a.mg { display: grid; gap: 8px; text-decoration: none; }
@@ -1398,7 +1397,7 @@ a.mg { display: grid; gap: 8px; text-decoration: none; }
             <p><b>Spielregeln, Vorschlag zur Klärung</b></p>
             <ul class="rules">
               <li>Keine Direktnachrichten zwischen Mitgliedern unter und über 18 Jahren. Kennenlernen läuft über Events, moderierte Gruppen, Paten und die Koordination. Jeder Chat lässt sich melden.</li>
-              <li>Jede Gruppe hat mindestens zwei benannte Moderatoren, die mitlesen. Beiträge neuer Mitglieder werden vor der Veröffentlichung geprüft.</li>
+              <li>Jede Gruppe hat mindestens zwei benannte Moderatoren, die mitlesen.</li>
               <li>Jeder Beitrag lässt sich melden. Keine Fotos von Personen unter 18 ohne Einwilligung.</li>
               <li>Keine Weitergabe von Adressen, Telefonnummern oder Social-Media-Konten.</li>
             </ul>
@@ -1493,7 +1492,7 @@ a.mg { display: grid; gap: 8px; text-decoration: none; }
 
       <div class="block" id="moderation">
         <h2>Moderation Online</h2>
-        <p class="sub">Beiträge neuer Mitglieder, gemeldete Beiträge und Whitelist-Anträge landen hier. Nichts erscheint in einer Gruppe, bevor ein Moderator es freigibt.</p>
+        <p class="sub">Gemeldete Beiträge und Whitelist-Anträge landen hier.</p>
         <div class="mod" id="modlist"></div>
       </div>
 
@@ -2733,7 +2732,7 @@ a.mg { display: grid; gap: 8px; text-decoration: none; }
   function chatLog(g) {
     var base = g.posts.map(function (p, i) { return { n: p[0], t: p[1], id: g.id + '-' + i }; });
     var extra = incoming(g.id).map(function (m, i) { return { n: m.n, t: m.t, id: g.id + '-' + (g.posts.length + i), seq: m.seq, nr: i }; });
-    S.on.posts.forEach(function (p) { if (p.g === g.id) extra.push({ me: true, n: S.member.name, t: p.t, st: p.st, seq: p.seq }); });
+    S.on.posts.forEach(function (p) { if (p.g === g.id) extra.push({ me: true, n: S.member.name, t: p.t, seq: p.seq }); });
     return base.concat(extra.sort(function (a, b) { return a.seq - b.seq; }));
   }
   /* Vorschau: Nach dem Verlassen eines Chats kommt die nächste Beispielnachricht an */
@@ -2766,11 +2765,11 @@ a.mg { display: grid; gap: 8px; text-decoration: none; }
     }
     var ta = $('#o-text'), draft = ta && ta.getAttribute('data-g') === g.id ? ta.value : '', focused = ta && document.activeElement === ta;
     h += '<div class="gmsgs">' + chatLog(g).map(function (m) {
-      var side = m.me ? (m.st === 'frei' ? '<span class="tag tag-success">veröffentlicht</span>' : m.st === 'weg' ? '<span class="tag">entfernt</span>' : '<span class="tag tag-warning">wartet auf Moderation</span>')
+      var side = m.me ? ''
         : (S.on.reports.indexOf(m.id) > -1 ? '<span class="tag tag-warning">gemeldet</span>' : '<button type="button" class="link-pure" data-o-report="' + m.id + '">Melden</button>');
       return (m.nr === chatNew ? '<p class="gnew">Neu</p>' : '') + '<div class="gmsg' + (m.me ? ' me' : '') + '"><div class="who"><span>' + esc(m.n) + '</span>' + side + '</div><p>' + esc(m.t) + '</p></div>';
     }).join('') + '</div>';
-    h += '<label class="field" for="o-text"><span class="label">Nachricht schreiben</span><textarea class="input" id="o-text" data-g="' + g.id + '" rows="3" maxlength="280" placeholder="Was möchtest du fragen oder zeigen?"></textarea><span class="hint">Bis 280 Zeichen. Neue Beiträge prüft die Moderation, bevor andere sie sehen.</span></label>' +
+    h += '<label class="field" for="o-text"><span class="label">Nachricht schreiben</span><textarea class="input" id="o-text" data-g="' + g.id + '" rows="3" maxlength="280" placeholder="Was möchtest du fragen oder zeigen?"></textarea><span class="hint">Bis 280 Zeichen. Die Moderation liest mit.</span></label>' +
       '<div class="row"><button type="button" class="btn btn-primary btn-compact" data-o-post="' + g.id + '">Senden</button> <button type="button" class="btn btn-ghost btn-compact" data-o-leave="' + g.id + '">Gruppe verlassen</button></div>' +
       '<p class="small">Vorschau: Alle Nachrichten sind Beispiele. Wenn du den Chat verlässt, kommt kurz darauf eine neue an.</p>';
     el.innerHTML = h;
@@ -2785,7 +2784,7 @@ a.mg { display: grid; gap: 8px; text-decoration: none; }
     if (!mine.length) { el.innerHTML = ''; return; }
     mine.sort(function (a, b) { return unread(b.id) - unread(a.id); });
     el.innerHTML = '<div class="sec-head"><div><h2 class="h-section">Meine Gruppen</h2><p class="lead">' + (total ? total + (total === 1 ? ' neue Nachricht' : ' neue Nachrichten') : 'Keine neuen Nachrichten.') + '</p></div><a class="link-pure" href="#online">Alle Gruppen ' + svg('arrow', 18) + '</a></div><div class="og">' + mine.map(function (g) {
-      var last = chatLog(g).filter(function (m) { return m.st !== 'weg'; }).pop();
+      var last = chatLog(g).pop();
       return '<a class="card mg" href="#gruppe-' + g.id + '"><span class="mg-head"><b>' + esc(g.n) + '</b>' + newTag(g.id) + '</span><span class="mg-last">' + esc(last.me ? 'Du' : last.n) + ': ' + esc(last.t) + '</span></a>';
     }).join('') + '</div>';
   }
@@ -2807,10 +2806,9 @@ a.mg { display: grid; gap: 8px; text-decoration: none; }
     renderEsport();
     // Moderation (Vorstandssicht)
     var rows = [];
-    o.posts.forEach(function (p, i) { if (p.st === 'neu') rows.push('<div class="row2"><div><b>Neuer Beitrag in „' + esc(gName(p.g)) + '“</b><p>' + esc(p.t) + '</p><span class="small">von ' + esc(S.member.name) + '</span></div><div class="row"><button type="button" class="btn btn-primary btn-compact" data-m-ok="' + i + '">Freigeben</button> <button type="button" class="btn btn-secondary btn-compact" data-m-no="' + i + '">Ablehnen</button></div></div>'); });
     if (o.wl === 'req') rows.push('<div class="row2"><div><b>Whitelist-Antrag Minecraft-Server</b><p>' + esc(S.member.name) + ', ' + memberAge() + ' Jahre' + (memberAge() < 18 ? ', Eltern-Bestätigung liegt vor' : '') + '</p></div><div class="row"><button type="button" class="btn btn-primary btn-compact" data-m-wl>Freigeben</button></div></div>');
     o.reports.forEach(function (id) { var r = reportText(id); rows.push('<div class="row2"><div><b>Gemeldet in „' + esc(r.g) + '“</b><p>' + esc(r.t) + '</p></div><div class="row"><button type="button" class="btn btn-secondary btn-compact" data-m-keep="' + id + '">Prüfen, bleibt stehen</button></div></div>'); });
-    $('#modlist').innerHTML = rows.length ? rows.join('') : '<p class="mempty">Nichts zu prüfen. Neue und gemeldete Beiträge erscheinen hier.</p>';
+    $('#modlist').innerHTML = rows.length ? rows.join('') : '<p class="mempty">Nichts zu prüfen. Gemeldete Beiträge und Whitelist-Anträge erscheinen hier.</p>';
   }
 
   var OGAMES = [
@@ -2915,7 +2913,7 @@ a.mg { display: grid; gap: 8px; text-decoration: none; }
   function gName(id) { for (var i = 0; i < OGROUPS.length; i++) if (OGROUPS[i].id === id) return OGROUPS[i].n; return ''; }
   function reportText(id) { var p = id.split('-'), g = OGROUPS.filter(function (x) { return x.id === p[0]; })[0]; return { g: g ? g.n : '', t: g ? chatLog(g).filter(function (m) { return m.id === id; })[0].t : '' }; }
   document.addEventListener('click', function (e) {
-    var t = e.target.closest ? e.target.closest('[data-o-rules],[data-o-parent],[data-o-join],[data-o-leave],[data-o-ev],[data-o-post],[data-o-report],[data-m-ok],[data-m-no],[data-m-keep]') : null;
+    var t = e.target.closest ? e.target.closest('[data-o-rules],[data-o-parent],[data-o-join],[data-o-leave],[data-o-ev],[data-o-post],[data-o-report],[data-m-keep]') : null;
     if (!t) return;
     var o = S.on, a = function (n) { return t.getAttribute(n); };
     if (t.hasAttribute('data-o-rules')) { o.regeln = true; renderOnline(); toast('Spielregeln bestätigt.'); return; }
@@ -2926,11 +2924,9 @@ a.mg { display: grid; gap: 8px; text-decoration: none; }
     if (t.hasAttribute('data-o-post')) {
       var ta = $('#o-text'), txt = ta ? ta.value.trim().slice(0, 280) : '';
       if (!txt) { toast('Bitte schreib erst etwas.', true); return; }
-      o.posts.push({ g: a('data-o-post'), t: txt, st: 'neu', seq: ++o.seq }); ta.value = ''; renderOnline(); toast('Beitrag gesendet. Die Moderation prüft ihn zuerst.'); return;
+      o.posts.push({ g: a('data-o-post'), t: txt, seq: ++o.seq }); ta.value = ''; renderOnline(); toast('Nachricht gesendet.'); return;
     }
     if (t.hasAttribute('data-o-report')) { var rid = a('data-o-report'); if (o.reports.indexOf(rid) < 0) o.reports.push(rid); renderOnline(); toast('Beitrag gemeldet. Die Moderation schaut ihn sich an.'); return; }
-    if (t.hasAttribute('data-m-ok')) { o.posts[Number(a('data-m-ok'))].st = 'frei'; renderOnline(); toast('Beitrag freigegeben.'); return; }
-    if (t.hasAttribute('data-m-no')) { o.posts[Number(a('data-m-no'))].st = 'weg'; renderOnline(); toast('Beitrag abgelehnt.'); return; }
     if (t.hasAttribute('data-m-keep')) { o.reports = o.reports.filter(function (x) { return x !== a('data-m-keep'); }); renderOnline(); toast('Meldung geprüft.'); return; }
   });
 
