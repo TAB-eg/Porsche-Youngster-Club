@@ -1487,7 +1487,7 @@ a.mg { display: grid; gap: 8px; text-decoration: none; }
 
       <div class="block" id="entwicklung">
         <h2>Entwicklung</h2>
-        <p class="sub">So könnte der Vorstand verfolgen, ob sich der Club verjüngt. Alle Werte außer der aktuellen Mitgliederzahl sind Beispielwerte.</p>
+        <p class="sub">So könnte der Vorstand verfolgen, ob sich der Club verjüngt. Alle Werte sind Beispielwerte.</p>
         <div class="dev" id="dev"></div>
       </div>
 
@@ -2878,7 +2878,7 @@ a.mg { display: grid; gap: 8px; text-decoration: none; }
     var months = [['Mai', 62], ['Jun', 71], ['Jul', 80], ['Aug', 88], ['Sep', 97], ['Okt', 108], ['Nov', 118]], mx = now;
     var bars = months.concat([['Dez', now]]).map(function (m, i, a) { return '<div class="b' + (i === a.length - 1 ? ' now' : '') + '"><b>' + m[1] + '</b><i style="height:' + Math.round(m[1] / mx * 90) + 'px"></i><span>' + m[0] + '</span></div>'; }).join('');
     function hb(l, v, t) { return '<div class="hbar"><div class="l"><span>' + l + '</span><b>' + t + '</b></div><div class="ab-track"><div class="ab-fill y" style="width:' + v + '%"></div></div></div>'; }
-    el.innerHTML = '<div class="card"><h3>Mitglieder pro Monat</h3><div class="bars">' + bars + '</div><p class="small">Dezember = aktueller Stand. Frühere Monate sind Beispielwerte.</p></div>' +
+    el.innerHTML = '<div class="card"><h3>Mitglieder pro Monat</h3><div class="bars">' + bars + '</div><p class="small">Beispielwerte.</p></div>' +
       '<div class="card"><h3>Altersgruppen</h3>' + hb('Jugend 12–15', 38, '38 %') + hb('Jugend 16–17', 31, '31 %') + hb('Erwachsene 18–30', 31, '31 %') + '<p class="small">Beispielwerte. Ziel im Konzept: mehr als die Hälfte unter 18.</p></div>' +
       '<div class="card"><h3>Auslastung nach Format</h3>' + hb('Sim-Racing', 84, '84 %') + hb('Werkstatt', 71, '71 %') + hb('Ausfahrt', 63, '63 %') + hb('Museum und Werk', 52, '52 %') + '<p class="small">Beispielwerte.</p></div>' +
       '<div class="card"><h3>Bindung</h3>' + hb('Antrag bis Freigabe in 7 Tagen', 82, '82 %') + hb('Kommen zu einem zweiten Event', 64, '64 %') + hb('Werden Pate oder Helfer', 12, '12 %') + '<p class="small">Beispielwerte. Zeigt, wo Mitglieder abspringen.</p></div>';
