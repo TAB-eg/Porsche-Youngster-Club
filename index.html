@@ -100,7 +100,7 @@ img { display: block; }
 /* Typografie */
 .display { font: 400 var(--t-5xl)/1.04 var(--f-display); letter-spacing: -.005em; }
 .h-statement { font: 400 var(--t-4xl)/1.06 var(--f-display); letter-spacing: -.005em; max-width: 24ch; }
-#termine, #beitreten, #faq, #angebote, #wizard, #wegweiser, #fragen, .ev { scroll-margin-top: 104px; }
+#meine-gruppen, #termine, #beitreten, #faq, #angebote, #wizard, #wegweiser, #fragen, .ev { scroll-margin-top: 104px; }
 .h-section { font: 600 var(--t-2xl)/1.12 var(--f-display); }
 .h-lg { font: 600 var(--t-lg)/1.2 var(--f-display); }
 .lead { font-size: var(--t-md); line-height: 1.5; color: var(--c-high); max-width: 62ch; }
@@ -624,10 +624,21 @@ svg[hidden] { display: none !important; }
 .og .card { display: grid; gap: 10px; align-content: start; }
 .og h3 { font: 600 var(--t-lg)/1.2 var(--f-display); }
 .og .meta { color: var(--c-medium); font-size: var(--t-xs); }
-.gpost { display: grid; gap: 4px; padding: 12px 14px; border-radius: var(--r-2xl); background: var(--canvas); }
-.gpost .who { display: flex; justify-content: space-between; gap: 8px; font-size: var(--t-xs); color: var(--c-medium); }
-.gpost p { margin: 0; }
-.gposts { display: grid; gap: 8px; }
+.gchat { display: grid; gap: var(--s-md); max-width: 820px; padding-top: var(--s-lg); }
+.gback { justify-self: start; }
+.ghead { display: grid; gap: 6px; }
+.gmsgs { display: grid; gap: 10px; padding: var(--s-md); border-radius: var(--r-3xl); background: var(--surface); }
+.gmsg { display: grid; gap: 4px; justify-self: start; max-width: 85%; min-width: 0; padding: 10px 14px; border-radius: var(--r-2xl); background: var(--canvas); overflow-wrap: anywhere; }
+.gmsg.me { justify-self: end; background: var(--primary); color: var(--canvas); }
+.gmsg .who { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: var(--t-xs); color: var(--c-medium); }
+.gmsg.me .who > span:first-child { color: var(--canvas); }
+.gmsg.me .tag { background: var(--canvas); }
+.gnew { justify-self: center; font-size: var(--t-xs); font-weight: 600; color: var(--info); }
+.gcta { display: grid; gap: 10px; }
+a.mg { display: grid; gap: 8px; text-decoration: none; }
+.mg-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: var(--t-md); }
+.mg-last { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--c-medium); font-size: var(--t-xs); }
+#hero-groups[hidden] { display: none; }
 .oev { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 20px; align-items: center; padding: 16px var(--s-md); border-radius: var(--r-3xl); background: var(--surface); }
 .oev + .oev { margin-top: 12px; }
 .oev .t { font: 600 var(--t-lg)/1.2 var(--f-display); }
@@ -834,6 +845,7 @@ svg[hidden] { display: none !important; }
           <p class="lead">Ein Konzept für einen Nachwuchsclub im Porsche Club Deutschland. Für alle, die Porsche lieben und noch keinen eigenen fahren.</p>
           <div class="row">
             <a class="btn btn-glass" href="#beitreten">Jetzt beitreten</a>
+            <button type="button" class="btn btn-glass" id="hero-groups" hidden>Meine Gruppen</button>
             <a class="link-pure" href="#events">Events ansehen <span data-icon="arrow" data-size="20"></span></a>
           </div>
         </div>
@@ -843,6 +855,8 @@ svg[hidden] { display: none !important; }
         </div>
       </div>
     </div>
+
+    <div class="wrap section" id="meine-gruppen" hidden></div>
 
     <div class="wrap section" id="wegweiser">
       <div class="sec-head">
@@ -1417,6 +1431,10 @@ svg[hidden] { display: none !important; }
     </div>
   </section>
 
+  <section class="view" id="v-gruppe" aria-label="Gruppenchat" hidden>
+    <div class="wrap gchat" id="gchat"></div>
+  </section>
+
   <section class="view" id="v-mitglied" aria-label="Mein Bereich" hidden>
     <div class="wrap">
       <header class="page-head">
@@ -1901,7 +1919,7 @@ svg[hidden] { display: none !important; }
       stamped: {},
       rides: {},
       bio: '',
-      on: { regeln: false, eltern: false, groups: {}, ev: {}, wl: '', open: null, posts: [], reports: [] },
+      on: { regeln: false, eltern: false, groups: {}, ev: {}, wl: '', posts: [], reports: [], inc: [], seen: {}, seq: 0 },
       queue: [
         { id: 'q1', name: 'Jonas T.', age: 14, region: 'Niedersachsen', consent: 'fehlt', status: 'offen' },
         { id: 'q2', name: 'Leyla A.', age: 19, region: 'Hessen', consent: 'entfällt', status: 'offen' },
@@ -1912,7 +1930,7 @@ svg[hidden] { display: none !important; }
   }
   var S = initState();
   var F = { land: '', kreis: '', orgType: '', org: '', age: '', cat: '' };
-  var VIEWS = ['start', 'jury', 'events', 'pate', 'online', 'anbieten', 'ortsclub', 'mitglied', 'betrieb'];
+  var VIEWS = ['start', 'jury', 'events', 'pate', 'online', 'gruppe', 'anbieten', 'ortsclub', 'mitglied', 'betrieb'];
   var ANCHOR_VIEW = { beitreten: 'start', faq: 'start', termine: 'start', wegweiser: 'start', fragen: 'start', angebote: 'betrieb', moderation: 'betrieb' };
   var current = 'start';
   var pendingEv = null;
@@ -2669,12 +2687,12 @@ svg[hidden] { display: none !important; }
 
   /* ---------- Online: Gruppen, Online-Events, Moderation ---------- */
   var OGROUPS = [
-    { id: 'g1', n: 'Sim-Racing', t: 'Liga, Setups, Streckenwahl', m: 38, mods: 'Jan und Lea', min: 12, posts: [['Timo, 16', 'Wer fährt Sonntag die Probe in Spa? Ich suche noch ein Setup für Regen.'], ['Lea (Moderation)', 'Die Lobby-Regeln stehen oben angeheftet. Bitte vorher lesen.']] },
-    { id: 'g2', n: 'Werkstatt und Technik', t: 'Fragen zu 944, 912, 996', m: 27, mods: 'Rolf und Anke', min: 12, posts: [['Max, 19', 'Mein 944 ruckelt im Leerlauf. Hat jemand die Checkliste für Zündung und Leerlaufregler?'], ['Rolf (Moderation)', 'Am Samstag gibt es dazu einen Technik-Talk, siehe Online-Events.']] },
-    { id: 'g3', n: 'Foto und Video', t: 'Bilder von Treffen und Ausfahrten', m: 22, mods: 'Anke und Sven', min: 12, posts: [['Mia, 16', 'Bilder vom Sonnenaufgangs-Treffen sind drin. Nummernschilder bitte unkenntlich machen.']] },
-    { id: 'g4', n: 'Klassiker und Restaurierung', t: 'Projekte vom Schrauber-Alltag', m: 19, mods: 'Rolf und Sven', min: 12, posts: [['Sven (Moderation)', 'Neue Rubrik: Projekt der Woche. Schickt uns drei Fotos und zwei Sätze.']] },
-    { id: 'g5', n: 'Neu hier', t: 'Fragen, Vorstellen, Wegweiser', m: 64, mods: 'Koordination Youngster Club', min: 12, posts: [['Leyla, 19', 'Hallo, ich bin neu. Gibt es im Raum Frankfurt einen Ortsclub mit Jugendlichen?'], ['Koordination', 'Willkommen. Schau in die Eventliste und schreib uns, wenn du einen Paten suchst.']] },
-    { id: 'g6', n: 'Ausfahrten und Routen', t: 'Planung, Treffpunkte, Rückblicke', m: 31, mods: 'Jan und Anke', min: 12, posts: [['Jan (Moderation)', 'Die Deister-Runde ist in ROADS eingetragen. Treffpunkt und Zeit stehen im Event.']] }
+    { id: 'g1', n: 'Sim-Racing', t: 'Liga, Setups, Streckenwahl', m: 38, mods: 'Jan und Lea', min: 12, posts: [['Timo, 16', 'Wer fährt Sonntag die Probe in Spa? Ich suche noch ein Setup für Regen.'], ['Lea (Moderation)', 'Die Lobby-Regeln stehen oben angeheftet. Bitte vorher lesen.'], ['Jonas, 21', 'Ich komme mit dem Lenkrad von meinem Bruder. Welche Klasse fahren wir?'], ['Lea (Moderation)', 'GT4, alle mit dem gleichen Wagen. So zählt das Fahren.']], later: [['Timo, 16', 'Hab ein Regen-Setup gefunden, ich stelle es heute Abend hier rein.'], ['Jan (Moderation)', 'Probe ist Sonntag um 17 Uhr. Wer ist dabei?']] },
+    { id: 'g2', n: 'Werkstatt und Technik', t: 'Fragen zu 944, 912, 996', m: 27, mods: 'Rolf und Anke', min: 12, posts: [['Max, 19', 'Mein 944 ruckelt im Leerlauf. Hat jemand die Checkliste für Zündung und Leerlaufregler?'], ['Rolf (Moderation)', 'Am Samstag gibt es dazu einen Technik-Talk, siehe Online-Events.'], ['Sofia, 17', 'Welches Öl nehmt ihr beim 944? Ich helfe meinem Onkel beim Service.'], ['Anke (Moderation)', 'Bitte immer ins Handbuch schauen, die Vorgabe hängt vom Motor ab.']], later: [['Max, 19', 'Es war ein poröser Unterdruckschlauch. Läuft wieder ruhig.'], ['Rolf (Moderation)', 'Gut gefunden. Bring den alten Schlauch zum Technik-Talk mit.']] },
+    { id: 'g3', n: 'Foto und Video', t: 'Bilder von Treffen und Ausfahrten', m: 22, mods: 'Anke und Sven', min: 12, posts: [['Mia, 16', 'Bilder vom Sonnenaufgangs-Treffen sind drin. Nummernschilder bitte unkenntlich machen.'], ['Leyla, 19', 'Wer hat Tipps gegen Spiegelungen im Lack?'], ['Sven (Moderation)', 'Polfilter oder den Winkel ändern. Am Fotoabend zeigen wir beides.']], later: [['Mia R., 15', 'Ich habe drei Bilder vom Museum hochgeladen. Was meint ihr?'], ['Anke (Moderation)', 'Das zweite ist stark, der Bildaufbau sitzt.']] },
+    { id: 'g4', n: 'Klassiker und Restaurierung', t: 'Projekte vom Schrauber-Alltag', m: 19, mods: 'Rolf und Sven', min: 12, posts: [['Sven (Moderation)', 'Neue Rubrik: Projekt der Woche. Schickt uns drei Fotos und zwei Sätze.'], ['Tom, 27', 'Unser G-Modell bekommt neue Dichtungen. Ich berichte Schritt für Schritt.'], ['Rolf (Moderation)', 'Fotos vom Ausbau helfen dir später beim Zusammenbau.']], later: [['Tom, 27', 'Die Türdichtung ist raus, darunter sieht alles gut aus.'], ['Sven (Moderation)', 'Das ist unser erstes Projekt der Woche.']] },
+    { id: 'g5', n: 'Neu hier', t: 'Fragen, Vorstellen, Wegweiser', m: 64, mods: 'Koordination Youngster Club', min: 12, posts: [['Leyla, 19', 'Hallo, ich bin neu. Gibt es im Raum Frankfurt einen Ortsclub mit Jugendlichen?'], ['Koordination', 'Willkommen. Schau in die Eventliste und schreib uns, wenn du einen Paten suchst.'], ['Noah, 13', 'Darf ich auch mitmachen, wenn noch keiner in meiner Familie Porsche fährt?'], ['Koordination', 'Ja. Dafür gibt es den Youngster Club.']], later: [['Ben, 22', 'Ich bin neu aus Kassel. Ist jemand beim Werkstatt-Termin dabei?'], ['Koordination', 'Neue Termine für Einsteiger stehen jetzt in der Eventliste.']] },
+    { id: 'g6', n: 'Ausfahrten und Routen', t: 'Planung, Treffpunkte, Rückblicke', m: 31, mods: 'Jan und Anke', min: 12, posts: [['Jan (Moderation)', 'Die Deister-Runde ist in ROADS eingetragen. Treffpunkt und Zeit stehen im Event.'], ['Leyla, 19', 'Gibt es im Frühjahr auch eine Strecke im Süden?'], ['Anke (Moderation)', 'Wir sammeln Vorschläge beim Termin zur Ausfahrt-Planung.']], later: [['Jonas, 21', 'Schwarzwald wäre mein Vorschlag, die Ortsclubs dort kennen gute Strecken.'], ['Jan (Moderation)', 'Notiert. Ob ein Ortsclub den Termin anmeldet, entscheidet er selbst.']] }
   ];
   var OEVENTS = [
     { id: 'o1', t: 'Kennenlern-Call für Neue', n: 5, h: '19:00', how: 'Videocall', d: 'Eine Stunde, Vorstellungsrunde, Fragen an Paten und Koordination.', min: 12, spots: 25, mod: 'Koordination und ein zweiter Erwachsener' },
@@ -2692,26 +2710,80 @@ svg[hidden] { display: none !important; }
     if (minor) h += '<p class="small">Im Echtbetrieb bekommen die Eltern eine E-Mail mit Link und bestätigen ausdrücklich, dass ihr Kind Gruppen und Online-Events nutzen darf. Hier ersetzt ein Klick diesen Schritt.</p>';
     return h;
   }
-  function onGroupPosts(g) {
-    var mine = S.on.posts.filter(function (p) { return p.g === g.id; });
-    var h = '<div class="gposts">' + g.posts.map(function (p, i) {
-      var id = g.id + '-' + i, rep = S.on.reports.indexOf(id) > -1;
-      return '<div class="gpost"><div class="who"><span>' + esc(p[0]) + '</span>' + (rep ? '<span class="tag tag-warning">gemeldet</span>' : '<button type="button" class="link-pure" data-o-report="' + id + '">Melden</button>') + '</div><p>' + esc(p[1]) + '</p></div>';
-    }).join('') + mine.map(function (p) {
-      return '<div class="gpost"><div class="who"><span>' + esc(S.member.name) + '</span>' + (p.st === 'frei' ? '<span class="tag tag-success">veröffentlicht</span>' : p.st === 'weg' ? '<span class="tag">entfernt</span>' : '<span class="tag tag-warning">wartet auf Moderation</span>') + '</div><p>' + esc(p.t) + '</p></div>';
+  /* ---------- Gruppenchat: eigene Unterseite, ungelesene Nachrichten, Meine Gruppen ---------- */
+  var chatId = null, chatNew = -1, liveT = {};
+  function gById(id) { return OGROUPS.filter(function (g) { return g.id === id; })[0] || null; }
+  function incoming(id) { return S.on.inc.filter(function (m) { return m.g === id; }); }
+  function unread(id) { return incoming(id).length - (S.on.seen[id] || 0); }
+  function newTag(id) { var n = unread(id); return n > 0 ? '<span class="tag tag-strong">' + n + ' neu</span>' : ''; }
+  function chatLog(g) {
+    var base = g.posts.map(function (p, i) { return { n: p[0], t: p[1], id: g.id + '-' + i }; });
+    var extra = incoming(g.id).map(function (m, i) { return { n: m.n, t: m.t, id: g.id + '-' + (g.posts.length + i), seq: m.seq, nr: i }; });
+    S.on.posts.forEach(function (p) { if (p.g === g.id) extra.push({ me: true, n: S.member.name, t: p.t, st: p.st, seq: p.seq }); });
+    return base.concat(extra.sort(function (a, b) { return a.seq - b.seq; }));
+  }
+  /* Vorschau: Nach dem Verlassen eines Chats kommt die nächste Beispielnachricht an */
+  function nextMessage(id) {
+    var o = S.on, g = gById(id), n = incoming(id).length;
+    if (!g || !o.groups[id] || n >= g.later.length || liveT[id]) return;
+    liveT[id] = setTimeout(function () {
+      liveT[id] = null;
+      if (S.on !== o || !o.groups[id]) return;
+      o.inc.push({ g: id, n: g.later[n][0], t: g.later[n][1], seq: ++o.seq });
+      if (current === 'gruppe' && chatId === id) o.seen[id] = incoming(id).length; else toast('Neue Nachricht in „' + g.n + '“.');
+      renderOnline();
+    }, 4000);
+  }
+  function enterChat(id) {
+    if (chatId && chatId !== id) nextMessage(chatId);
+    chatId = id; chatNew = -1;
+    if (id && S.on.groups[id]) { var seen = S.on.seen[id] || 0; if (incoming(id).length > seen) chatNew = seen; S.on.seen[id] = incoming(id).length; }
+  }
+  function renderChat() {
+    var el = $('#gchat'); if (!el) return;
+    var g = chatId && gById(chatId);
+    if (!g) { el.innerHTML = ''; return; }
+    var j = !!S.on.groups[g.id], ok = onAccess();
+    var h = '<a class="link-pure gback" href="#online">' + svg('arrow', 18).replace('<svg ', '<svg style="transform:scaleX(-1)" ') + ' Alle Gruppen</a>' +
+      '<header class="ghead"><p class="eyebrow">Themengruppe</p><h1 class="h-section">' + esc(g.n) + '</h1><p class="small">' + esc(g.t) + ' · ' + (g.m + (j ? 1 : 0)) + ' Mitglieder · Moderation: ' + esc(g.mods) + '</p></header>';
+    if (!j) {
+      el.innerHTML = h + '<div class="card gcta"><p>Den Chat sehen nur Mitglieder der Gruppe.</p>' + (ok && memberAge() >= g.min ? '<div><button type="button" class="btn btn-primary btn-compact" data-o-join="' + g.id + '">Beitreten</button></div>' : '<p class="small">' + (ok ? 'Erst ab ' + g.min + ' Jahren.' : 'Dafür zuerst im Online-Bereich den Zugang freischalten.') + '</p><div><a class="btn btn-primary btn-compact" href="#online">Zum Online-Bereich</a></div>') + '</div>';
+      return;
+    }
+    var ta = $('#o-text'), draft = ta && ta.getAttribute('data-g') === g.id ? ta.value : '', focused = ta && document.activeElement === ta;
+    h += '<div class="gmsgs">' + chatLog(g).map(function (m) {
+      var side = m.me ? (m.st === 'frei' ? '<span class="tag tag-success">veröffentlicht</span>' : m.st === 'weg' ? '<span class="tag">entfernt</span>' : '<span class="tag tag-warning">wartet auf Moderation</span>')
+        : (S.on.reports.indexOf(m.id) > -1 ? '<span class="tag tag-warning">gemeldet</span>' : '<button type="button" class="link-pure" data-o-report="' + m.id + '">Melden</button>');
+      return (m.nr === chatNew ? '<p class="gnew">Neu</p>' : '') + '<div class="gmsg' + (m.me ? ' me' : '') + '"><div class="who"><span>' + esc(m.n) + '</span>' + side + '</div><p>' + esc(m.t) + '</p></div>';
     }).join('') + '</div>';
-    h += '<label class="field" for="o-text"><span class="label">Beitrag schreiben</span><textarea class="input" id="o-text" rows="3" maxlength="280" placeholder="Was möchtest du fragen oder zeigen?"></textarea><span class="hint">Bis 280 Zeichen. Neue Beiträge prüft die Moderation, bevor andere sie sehen.</span></label>';
-    h += '<div class="row"><button type="button" class="btn btn-primary btn-compact" data-o-post="' + g.id + '">Beitrag senden</button> <button type="button" class="btn btn-ghost btn-compact" data-o-close>Gruppe schließen</button></div>';
-    return h;
+    h += '<label class="field" for="o-text"><span class="label">Nachricht schreiben</span><textarea class="input" id="o-text" data-g="' + g.id + '" rows="3" maxlength="280" placeholder="Was möchtest du fragen oder zeigen?"></textarea><span class="hint">Bis 280 Zeichen. Neue Beiträge prüft die Moderation, bevor andere sie sehen.</span></label>' +
+      '<div class="row"><button type="button" class="btn btn-primary btn-compact" data-o-post="' + g.id + '">Senden</button> <button type="button" class="btn btn-ghost btn-compact" data-o-leave="' + g.id + '">Gruppe verlassen</button></div>' +
+      '<p class="small">Vorschau: Alle Nachrichten sind Beispiele. Wenn du den Chat verlässt, kommt kurz darauf eine neue an.</p>';
+    el.innerHTML = h;
+    var nt = $('#o-text'); if (draft) nt.value = draft; if (focused) nt.focus();
+  }
+  function renderMyGroups() {
+    var el = $('#meine-gruppen'), hb = $('#hero-groups'); if (!el) return;
+    var mine = OGROUPS.filter(function (g) { return S.on.groups[g.id]; }), total = 0;
+    mine.forEach(function (g) { total += Math.max(0, unread(g.id)); });
+    el.hidden = !mine.length;
+    if (hb) { hb.hidden = !mine.length; hb.textContent = 'Meine Gruppen' + (total ? ' · ' + total + ' neu' : ''); }
+    if (!mine.length) { el.innerHTML = ''; return; }
+    mine.sort(function (a, b) { return unread(b.id) - unread(a.id); });
+    el.innerHTML = '<div class="sec-head"><div><h2 class="h-section">Meine Gruppen</h2><p class="lead">' + (total ? total + (total === 1 ? ' neue Nachricht' : ' neue Nachrichten') : 'Keine neuen Nachrichten.') + '</p></div><a class="link-pure" href="#online">Alle Gruppen ' + svg('arrow', 18) + '</a></div><div class="og">' + mine.map(function (g) {
+      var last = chatLog(g).filter(function (m) { return m.st !== 'weg'; }).pop();
+      return '<a class="card mg" href="#gruppe-' + g.id + '"><span class="mg-head"><b>' + esc(g.n) + '</b>' + newTag(g.id) + '</span><span class="mg-last">' + esc(last.me ? 'Du' : last.n) + ': ' + esc(last.t) + '</span></a>';
+    }).join('') + '</div>';
   }
   function renderOnline() {
     if (!$('#ogate')) return;
     var o = S.on, ok = onAccess(), age = memberAge();
     $('#ogate').innerHTML = onGate();
+    renderChat(); renderMyGroups();
     $('#ogroups').innerHTML = OGROUPS.map(function (g) {
-      var j = !!o.groups[g.id], open = o.open === g.id;
-      var act = j ? '<div class="row"><button type="button" class="btn btn-secondary btn-compact" data-o-open="' + g.id + '">' + (open ? 'Ansicht schließen' : 'Gruppe öffnen') + '</button> <button type="button" class="btn btn-ghost btn-compact" data-o-leave="' + g.id + '">Verlassen</button></div>' : (ok && age >= g.min ? '<div><button type="button" class="btn btn-primary btn-compact" data-o-join="' + g.id + '">Beitreten</button></div>' : '<p class="small">' + (ok ? 'Erst ab ' + g.min + ' Jahren.' : 'Erst Zugang freischalten.') + '</p>');
-      return '<div class="card"><h3>' + esc(g.n) + '</h3><div class="tags"><span class="tag">ab ' + g.min + '</span><span class="tag">' + (g.m + (j ? 1 : 0)) + ' Mitglieder</span></div><p>' + esc(g.t) + '</p><p class="meta">Moderation: ' + esc(g.mods) + '</p>' + act + (open ? onGroupPosts(g) : '') + '</div>';
+      var j = !!o.groups[g.id];
+      var act = j ? '<div class="row"><a class="btn btn-primary btn-compact" href="#gruppe-' + g.id + '">Zum Chat</a> <button type="button" class="btn btn-ghost btn-compact" data-o-leave="' + g.id + '">Verlassen</button></div>' : (ok && age >= g.min ? '<div><button type="button" class="btn btn-primary btn-compact" data-o-join="' + g.id + '">Beitreten</button></div>' : '<p class="small">' + (ok ? 'Erst ab ' + g.min + ' Jahren.' : 'Erst Zugang freischalten.') + '</p>');
+      return '<div class="card"><h3>' + esc(g.n) + '</h3><div class="tags"><span class="tag">ab ' + g.min + '</span><span class="tag">' + (g.m + (j ? 1 : 0)) + ' Mitglieder</span>' + (j ? newTag(g.id) : '') + '</div><p>' + esc(g.t) + '</p><p class="meta">Moderation: ' + esc(g.mods) + '</p>' + act + '</div>';
     }).join('');
     $('#oevents').innerHTML = OEVENTS.map(function (e) {
       var dat = iso(satAfter(e.n)), joined = !!o.ev[e.id], free = e.spots - (joined ? 0 : 0);
@@ -2827,22 +2899,20 @@ svg[hidden] { display: none !important; }
     if (t.hasAttribute('data-ride')) { var r = t.getAttribute('data-ride'); if (S.rides[r]) { delete S.rides[r]; toast('Anfrage zurückgenommen.'); } else { S.rides[r] = true; toast('Mitfahrt angefragt. Beim Echtbetrieb bestätigen Fahrer und Eltern.'); } renderRides(); }
   });
   function gName(id) { for (var i = 0; i < OGROUPS.length; i++) if (OGROUPS[i].id === id) return OGROUPS[i].n; return ''; }
-  function reportText(id) { var p = id.split('-'), g = OGROUPS.filter(function (x) { return x.id === p[0]; })[0]; return { g: g ? g.n : '', t: g ? g.posts[Number(p[1])][1] : '' }; }
+  function reportText(id) { var p = id.split('-'), g = OGROUPS.filter(function (x) { return x.id === p[0]; })[0]; return { g: g ? g.n : '', t: g ? chatLog(g).filter(function (m) { return m.id === id; })[0].t : '' }; }
   document.addEventListener('click', function (e) {
-    var t = e.target.closest ? e.target.closest('[data-o-rules],[data-o-parent],[data-o-join],[data-o-leave],[data-o-open],[data-o-close],[data-o-ev],[data-o-post],[data-o-report],[data-m-ok],[data-m-no],[data-m-keep]') : null;
+    var t = e.target.closest ? e.target.closest('[data-o-rules],[data-o-parent],[data-o-join],[data-o-leave],[data-o-ev],[data-o-post],[data-o-report],[data-m-ok],[data-m-no],[data-m-keep]') : null;
     if (!t) return;
     var o = S.on, a = function (n) { return t.getAttribute(n); };
     if (t.hasAttribute('data-o-rules')) { o.regeln = true; renderOnline(); toast('Spielregeln bestätigt.'); return; }
     if (t.hasAttribute('data-o-parent')) { o.eltern = true; renderOnline(); toast('Eltern-Bestätigung simuliert.'); return; }
-    if (t.hasAttribute('data-o-join')) { if (!onAccess()) return; o.groups[a('data-o-join')] = true; o.open = a('data-o-join'); renderOnline(); toast('Gruppe beigetreten.'); return; }
-    if (t.hasAttribute('data-o-leave')) { delete o.groups[a('data-o-leave')]; if (o.open === a('data-o-leave')) o.open = null; renderOnline(); toast('Gruppe verlassen.'); return; }
-    if (t.hasAttribute('data-o-open')) { o.open = o.open === a('data-o-open') ? null : a('data-o-open'); renderOnline(); return; }
-    if (t.hasAttribute('data-o-close')) { o.open = null; renderOnline(); return; }
+    if (t.hasAttribute('data-o-join')) { if (!onAccess()) return; var gj = a('data-o-join'); o.groups[gj] = true; o.seen[gj] = incoming(gj).length; toast('Gruppe beigetreten.'); if (current === 'gruppe' && chatId === gj) renderOnline(); else { renderOnline(); go('gruppe-' + gj); } return; }
+    if (t.hasAttribute('data-o-leave')) { delete o.groups[a('data-o-leave')]; toast('Gruppe verlassen.'); renderOnline(); if (current === 'gruppe') go('online'); return; }
     if (t.hasAttribute('data-o-ev')) { var id = a('data-o-ev'); if (o.ev[id]) { delete o.ev[id]; toast('Abgemeldet.'); } else if (onAccess()) { o.ev[id] = true; toast('Angemeldet. Der Link kommt kurz vor Beginn.'); } renderOnline(); return; }
     if (t.hasAttribute('data-o-post')) {
       var ta = $('#o-text'), txt = ta ? ta.value.trim().slice(0, 280) : '';
       if (!txt) { toast('Bitte schreib erst etwas.', true); return; }
-      o.posts.push({ g: a('data-o-post'), t: txt, st: 'neu' }); renderOnline(); toast('Beitrag gesendet. Die Moderation prüft ihn zuerst.'); return;
+      o.posts.push({ g: a('data-o-post'), t: txt, st: 'neu', seq: ++o.seq }); ta.value = ''; renderOnline(); toast('Beitrag gesendet. Die Moderation prüft ihn zuerst.'); return;
     }
     if (t.hasAttribute('data-o-report')) { var rid = a('data-o-report'); if (o.reports.indexOf(rid) < 0) o.reports.push(rid); renderOnline(); toast('Beitrag gemeldet. Die Moderation schaut ihn sich an.'); return; }
     if (t.hasAttribute('data-m-ok')) { o.posts[Number(a('data-m-ok'))].st = 'frei'; renderOnline(); toast('Beitrag freigegeben.'); return; }
@@ -2895,16 +2965,18 @@ svg[hidden] { display: none !important; }
   }
   function route() {
     var h = (location.hash || '').replace('#', '');
-    var v = VIEWS.indexOf(h) > -1 ? h : (ANCHOR_VIEW[h] || 'start');
+    var gm = /^gruppe-(g\d+)$/.exec(h);
+    var v = gm ? 'gruppe' : h === 'gruppe' ? 'online' : VIEWS.indexOf(h) > -1 ? h : (ANCHOR_VIEW[h] || 'start');
     var changed = v !== current;
     current = v;
-    if (v !== 'betrieb') lastNonOps = (VIEWS.indexOf(h) > -1 || !ANCHOR_VIEW[h]) ? v : h;
+    if (v !== 'betrieb') lastNonOps = gm ? h : (VIEWS.indexOf(h) > -1 || !ANCHOR_VIEW[h]) ? v : h;
     closeOverlays(true);
     VIEWS.forEach(function (n) { $('#v-' + n).hidden = n !== v; });
     $$('.fly-nav a, .ops-btn, .bar-right .icon-btn').forEach(function (a) {
-      if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      if (a.getAttribute('href') === '#' + (v === 'gruppe' ? 'online' : v)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     updateOpsBtn();
+    enterChat(gm ? gm[1] : null); renderOnline();
     if (v === 'anbieten' && (W.done || changed)) { if (W.done) wizardReset(); showStep(W.step, false); }
     if (ANCHOR_VIEW[h]) {
       var t = $('#' + h);
@@ -2912,6 +2984,8 @@ svg[hidden] { display: none !important; }
     } else {
       try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch (err) { window.scrollTo(0, 0); }
     }
+    var fresh = v === 'gruppe' && $('#gchat .gnew');
+    if (fresh) fresh.scrollIntoView({ block: 'center', behavior: 'instant' });
     if (v === 'events' && pendingEv) {
       var el = $('#ev-' + pendingEv);
       pendingEv = null;
@@ -3162,7 +3236,7 @@ svg[hidden] { display: none !important; }
     var num = String(147 + S.newCount).padStart(4, '0'), qid = 'n' + S.newCount;
     S.queue.unshift({ id: qid, name: name, age: age, region: land, consent: age < 18 ? 'fehlt' : 'entfällt', status: 'offen', isNew: true });
     S.member = { name: name, num: num, year: yr, land: land, qid: qid };
-    S.joined = {}; S.pate = {}; S.bio = ''; delete S.bioDraft;
+    S.joined = {}; S.pate = {}; S.bio = ''; delete S.bioDraft; S.on = initState().on;
     $('#join-form').hidden = true;
     var r = $('#join-result');
     r.hidden = false;
@@ -3384,6 +3458,7 @@ svg[hidden] { display: none !important; }
   function armIdle() { touched = true; clearTimeout(idleT); idleT = setTimeout(onIdle, 240000); }
   ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (n) { document.addEventListener(n, armIdle, { passive: true }); });
 
+  $('#hero-groups').addEventListener('click', function () { $('#meine-gruppen').scrollIntoView({ block: 'start' }); });
   window.addEventListener('hashchange', route);
   window.addEventListener('scroll', updateHeader, { passive: true });
   window.addEventListener('resize', updateHeader);
