@@ -855,7 +855,7 @@ svg[hidden] { display: none !important; }
         <div class="way-card">
           <span data-icon="user" data-size="32"></span>
           <h3 class="h-lg">Ich habe Kinder oder Enkel</h3>
-          <p>Mitglied werden kann, wer zwischen 12 und 35 ist und Porsche mag, auch ohne eigenen Porsche. Unter 18 stimmen die Eltern zu. Für Ausfahrten gelten feste Altersgrenzen.</p>
+          <p>Mitglied werden kann, wer zwischen 12 und 30 ist und Porsche mag, auch ohne eigenen Porsche. Unter 18 stimmen die Eltern zu. Für Ausfahrten gelten feste Altersgrenzen.</p>
           <a class="link-pure" href="#beitreten">Zum Beitritt <span data-icon="arrow" data-size="20"></span></a>
         </div>
         <div class="way-card">
@@ -906,7 +906,7 @@ svg[hidden] { display: none !important; }
       <h2 class="h-statement">Kein eigener Porsche? Genau dafür gibt es uns.</h2>
       <p class="lead">Der Youngster Club holt junge Leute in die Porsche-Welt, bevor sie ein eigenes Auto haben. Mitglied wirst du mit der Anmeldung, nicht mit einer Zulassung. Die Ortsclubs öffnen dafür ihre Werkstätten, Termine und Beifahrersitze.</p>
       <dl class="specs">
-        <div><dt>Zielgruppe</dt><dd>12–35<small>Jahre</small></dd></div>
+        <div><dt>Zielgruppe</dt><dd>12–30<small>Jahre</small></dd></div>
         <div><dt>Jahresbeitrag, Beispielwert</dt><dd>24<small>€</small></dd></div>
         <div><dt>Eigene Autos nötig</dt><dd>0</dd></div>
       </dl>
@@ -959,7 +959,7 @@ svg[hidden] { display: none !important; }
       <div class="wrap join">
         <div class="join-intro">
           <h2 class="h-section">Beitreten</h2>
-          <p class="lead">Für junge Leute von 12 bis 35. Dein Antrag erscheint danach in der Vorstandssicht.</p>
+          <p class="lead">Für junge Leute von 12 bis 30. Dein Antrag erscheint danach in der Vorstandssicht.</p>
           <ul class="facts">
             <li><span data-icon="check" data-size="22"></span><span>Name, Geburtsjahr und Bundesland reichen für den Antrag.</span></li>
             <li><span data-icon="check" data-size="22"></span><span>Unter 18 bestätigen deine Eltern die Mitgliedschaft.</span></li>
@@ -1031,12 +1031,12 @@ svg[hidden] { display: none !important; }
       <header class="page-head">
         <p class="eyebrow">Für die Jury</p>
         <h1>Der Youngster Club in drei Minuten</h1>
-        <p class="lead">Der Youngster Club bringt junge Menschen von 12 bis 35 Jahren in die Porsche Clubs, auch ohne eigenen Porsche. Diese Seite ist ein klickbarer Entwurf. So lesen Sie ihn am besten.</p>
+        <p class="lead">Der Youngster Club bringt junge Menschen von 12 bis 30 Jahren in die Porsche Clubs, auch ohne eigenen Porsche. Diese Seite ist ein klickbarer Entwurf. So lesen Sie ihn am besten.</p>
       </header>
 
       <div class="block">
         <dl class="specs">
-          <div><dt>Zielgruppe</dt><dd>12–35<small>Jahre</small></dd></div>
+          <div><dt>Zielgruppe</dt><dd>12–30<small>Jahre</small></dd></div>
           <div><dt>Eigene Autos nötig</dt><dd>0</dd></div>
           <div><dt>Durchschnittsalter in 16 untersuchten Clubs</dt><dd>58,8<small>Jahre</small></dd></div>
         </dl>
@@ -1150,7 +1150,7 @@ svg[hidden] { display: none !important; }
               <div class="cb-wrap"><input class="input" id="cb-kreis" type="text" role="combobox" aria-expanded="false" aria-controls="cb-kreis-list" aria-autocomplete="list" autocomplete="off" placeholder="Alle Kreise"><button type="button" class="cb-x" id="cb-kreis-x" aria-label="Kreis zurücksetzen" hidden><span data-icon="close" data-size="16"></span></button><span class="cb-ic" data-icon="chevron" data-size="20"></span><ul class="cb-list" id="cb-kreis-list" role="listbox" aria-label="Landkreis oder Stadt" hidden></ul></div>
             </div>
             <label class="field" for="f-age"><span class="label">Altersgruppe</span>
-              <span class="select-wrap"><select class="select" id="f-age"><option value="">Alle</option><option value="15">12–15</option><option value="17">16–17</option><option value="35">18–35</option></select><span data-icon="chevron" data-size="20"></span></span>
+              <span class="select-wrap"><select class="select" id="f-age"><option value="">Alle</option><option value="15">12–15</option><option value="17">16–17</option><option value="30">18–30</option></select><span data-icon="chevron" data-size="20"></span></span>
             </label>
             <label class="field" for="f-cat"><span class="label">Format</span>
               <span class="select-wrap"><select class="select" id="f-cat"><option value="">Alle</option><option>Sim-Racing</option><option>Werkstatt</option><option>Foto</option><option>Museum, Werk &amp; Zentrum</option><option>Ausfahrt</option><option>Renntag</option></select><span data-icon="chevron" data-size="20"></span></span>
@@ -2090,7 +2090,7 @@ svg[hidden] { display: none !important; }
 
   /* ---------- Start ---------- */
   function memberAge() { return YEAR - S.member.year; }
-  function groupLabel() { var a = memberAge(); return a <= 15 ? 'Jugend 12–15' : a <= 17 ? 'Jugend 16–17' : 'Erwachsene 18–35'; }
+  function groupLabel() { var a = memberAge(); return a <= 15 ? 'Jugend 12–15' : a <= 17 ? 'Jugend 16–17' : 'Erwachsene 18–30'; }
   function memberStatus() {
     var q = S.member.qid && S.queue.filter(function (x) { return x.id === S.member.qid; })[0];
     if (!q || q.status === 'freigegeben') return { code: 'active', label: 'Aktives Mitglied' };
@@ -2331,7 +2331,7 @@ svg[hidden] { display: none !important; }
     u6: { n: 'Lara F.', a: 19, r: 'Sachsen', c: 'Leipzig', bio: 'Ich studiere Design und finde, dass ein 911 einfach perfekt geformt ist. Das Werk in Leipzig würde ich unbedingt mal von innen sehen.', i: ['Fotowalk', 'Museum und Werk'] },
     u7: { img: 'av-finn', n: 'Finn K.', a: 28, r: 'Baden-Württemberg', c: 'Stuttgart', bio: 'Ich wohne in Stuttgart und war schon oft im Museum. Wenn ihr hinwollt, zeige ich euch meine Lieblingsstücke.', i: ['Museum und Werk', 'Renntage'] },
     u8: { n: 'Amelie R.', a: 16, r: 'Baden-Württemberg', c: 'Karlsruhe', bio: 'Ich mache bald meinen Führerschein und will vorher schon mal wissen, wie sich ein richtig guter Sportwagen anfühlt. Renntage finde ich spannend.', i: ['Ausfahrt', 'Renntage'] },
-    u9: { img: 'av-noah', n: 'Noah D.', a: 32, r: 'Hessen', c: 'Frankfurt', bio: 'Ich fahre einen 944 und schraube selbst daran. Als Pate würde ich gern jüngere Leute mitnehmen.', i: ['Werkstatt', 'Ausfahrt'] },
+    u9: { img: 'av-noah', n: 'Noah D.', a: 29, r: 'Hessen', c: 'Frankfurt', bio: 'Ich fahre einen 944 und schraube selbst daran. Als Pate würde ich gern jüngere Leute mitnehmen.', i: ['Werkstatt', 'Ausfahrt'] },
     u10: { n: 'Hannah L.', a: 18, r: 'Hamburg', c: 'Hamburg', bio: 'Führerschein seit drei Monaten! Ich liebe Fotowalks und kurvige Strecken, am liebsten beides zusammen.', i: ['Fotowalk', 'Ausfahrt'] },
     u11: { n: 'Ben A.', a: 14, r: 'Baden-Württemberg', c: 'Stuttgart', bio: 'Ich sammle Modellautos und möchte die echten mal sehen, am liebsten im Museum oder bei einem Renntag.', i: ['Museum und Werk', 'Renntage'] },
     u12: { n: 'Zoe P.', a: 22, r: 'Bayern', c: 'München', bio: 'Ich fahre Sim-Rennen und will bei der E-Competition mitmachen. Wer Lust hat zu üben, schreibt mir einfach.', i: ['Sim-Racing', 'Renntage'] }
@@ -2738,7 +2738,7 @@ svg[hidden] { display: none !important; }
     var bars = months.concat([['Dez', now]]).map(function (m, i, a) { return '<div class="b' + (i === a.length - 1 ? ' now' : '') + '"><b>' + m[1] + '</b><i style="height:' + Math.round(m[1] / mx * 90) + 'px"></i><span>' + m[0] + '</span></div>'; }).join('');
     function hb(l, v, t) { return '<div class="hbar"><div class="l"><span>' + l + '</span><b>' + t + '</b></div><div class="ab-track"><div class="ab-fill y" style="width:' + v + '%"></div></div></div>'; }
     el.innerHTML = '<div class="card"><h3>Mitglieder pro Monat</h3><div class="bars">' + bars + '</div><p class="small">Dezember = aktueller Stand. Frühere Monate sind Beispielwerte.</p></div>' +
-      '<div class="card"><h3>Altersgruppen</h3>' + hb('Jugend 12–15', 38, '38 %') + hb('Jugend 16–17', 31, '31 %') + hb('Erwachsene 18–35', 31, '31 %') + '<p class="small">Beispielwerte. Ziel im Konzept: mehr als die Hälfte unter 18.</p></div>' +
+      '<div class="card"><h3>Altersgruppen</h3>' + hb('Jugend 12–15', 38, '38 %') + hb('Jugend 16–17', 31, '31 %') + hb('Erwachsene 18–30', 31, '31 %') + '<p class="small">Beispielwerte. Ziel im Konzept: mehr als die Hälfte unter 18.</p></div>' +
       '<div class="card"><h3>Auslastung nach Format</h3>' + hb('Sim-Racing', 84, '84 %') + hb('Werkstatt', 71, '71 %') + hb('Ausfahrt', 63, '63 %') + hb('Museum und Werk', 52, '52 %') + '<p class="small">Beispielwerte.</p></div>' +
       '<div class="card"><h3>Bindung</h3>' + hb('Antrag bis Freigabe in 7 Tagen', 82, '82 %') + hb('Kommen zu einem zweiten Event', 64, '64 %') + hb('Werden Pate oder Helfer', 12, '12 %') + '<p class="small">Beispielwerte. Zeigt, wo Mitglieder abspringen.</p></div>';
   }
@@ -3081,7 +3081,7 @@ svg[hidden] { display: none !important; }
 
   /* ---------- Beitreten ---------- */
   var ysel = $('#j-year');
-  for (var y = YEAR - 10; y >= YEAR - 41; y--) { var o = document.createElement('option'); o.value = y; o.textContent = y; ysel.appendChild(o); }
+  for (var y = YEAR - 10; y >= YEAR - 36; y--) { var o = document.createElement('option'); o.value = y; o.textContent = y; ysel.appendChild(o); }
   $$('#j-ints .pill-btn').forEach(function (c) { c.addEventListener('click', function () { c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); }); });
   ysel.addEventListener('change', function () { var yr = Number(ysel.value); $('#consent').hidden = !(yr && YEAR - yr < 18 && YEAR - yr >= 12); });
   function fail(msg, field) {
@@ -3095,7 +3095,7 @@ svg[hidden] { display: none !important; }
     var age = YEAR - yr;
     if (!name) return fail('Bitte gib deinen Vornamen an.', $('#j-name'));
     if (!yr) return fail('Bitte wähle dein Geburtsjahr.', ysel);
-    if (age < 12 || age > 35) return fail('Der Youngster Club ist für 12 bis 35 Jahre. Ein Ortsclub in deiner Nähe freut sich über dich.', ysel);
+    if (age < 12 || age > 30) return fail('Der Youngster Club ist für 12 bis 30 Jahre. Ein Ortsclub in deiner Nähe freut sich über dich.', ysel);
     if (!land) return fail('Bitte wähle dein Bundesland.', $('#j-land'));
     if (age < 18) {
       if ($('#j-parent').value.indexOf('@') < 1) return fail('Bitte gib die E-Mail-Adresse deiner Erziehungsberechtigten an.', $('#j-parent'));
